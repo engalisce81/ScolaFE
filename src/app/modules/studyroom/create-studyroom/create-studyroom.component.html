@@ -1,0 +1,75 @@
+<div class="create-container">
+  <div class="header">
+    <h2>Create New Study Room</h2>
+    <button type="button" routerLink="/studyrooms" class="btn btn-secondary">Back to List</button>
+  </div>
+
+  <form [formGroup]="studyRoomForm" (ngSubmit)="submit()" class="studyroom-form">
+
+    <!-- Basic Information Section -->
+    <div class="form-section">
+      <h3>Basic Information</h3>
+
+      <div class="form-row">
+        <!-- Study Room Name (English) -->
+        <div class="form-group">
+          <label for="name">Study Room Name (English) *</label>
+          <input
+            id="name"
+            type="text"
+            formControlName="name"
+            class="form-control"
+            [class.is-invalid]="studyRoomForm.get('name')?.invalid && studyRoomForm.get('name')?.touched"
+            placeholder="Enter study room name in English">
+
+          @if (studyRoomForm.get('name')?.invalid && studyRoomForm.get('name')?.touched) {
+            <div class="error-message">
+              Study room name in English is required
+            </div>
+          }
+        </div>
+
+        <!-- Study Room Name (Arabic) -->
+        <div class="form-group">
+          <label for="nameAr">Study Room Name (Arabic)</label>
+          <input
+            id="nameAr"
+            type="text"
+            formControlName="nameAr"
+            class="form-control"
+            placeholder="Enter study room name in Arabic">
+        </div>
+      </div>
+    </div>
+
+    <!-- Form Actions -->
+    <div class="form-actions">
+      <button
+        type="button"
+        routerLink="/studyrooms"
+        class="btn btn-secondary"
+        [disabled]="loading">
+        Cancel
+      </button>
+
+      <button
+        type="submit"
+        class="btn btn-primary"
+        [disabled]="studyRoomForm.invalid || loading">
+        @if (loading) {
+          <span class="spinner"></span>
+          Creating...
+        } @else {
+          Create Study Room
+        }
+      </button>
+    </div>
+  </form>
+
+  <!-- Loading Overlay -->
+  @if (loading) {
+    <div class="loading-overlay">
+      <div class="loading-spinner">Processing...</div>
+    </div>
+  }
+</div>

@@ -1,0 +1,107 @@
+<div class="update-container">
+  <div class="header">
+    <h2>Edit School</h2>
+    <button type="button" routerLink="/schools" class="btn btn-secondary">Back to List</button>
+  </div>
+
+  <form [formGroup]="schoolForm" (ngSubmit)="submit()" class="school-form">
+
+    <!-- Basic Information -->
+    <div class="form-section">
+      <h3>Basic Information</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="name">School Name (English) *</label>
+          <input id="name" type="text" formControlName="name" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label for="nameAr">School Name (Arabic)</label>
+          <input id="nameAr" type="text" formControlName="nameAr" class="form-control" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact -->
+    <div class="form-section">
+      <h3>Contact Information</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="contactEmail">Contact Email</label>
+          <input id="contactEmail" type="email" formControlName="contactEmail" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label for="contactPhone">Contact Phone</label>
+          <input id="contactPhone" type="tel" formControlName="contactPhone" class="form-control" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Address -->
+    <div class="form-section">
+      <h3>Address Information</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="address">Address (English) *</label>
+          <textarea id="address" formControlName="address" rows="3" class="form-control"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="addressAr">Address (Arabic)</label>
+          <textarea id="addressAr" formControlName="addressAr" rows="3" class="form-control"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- Education -->
+    <div class="form-section">
+      <h3>Education Information</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="educationStageId">Education Stage *</label>
+          <select id="educationStageId" formControlName="educationStageId" class="form-control">
+            <option value="">-- Select Education Stage --</option>
+            @for (stage of educationStages; track stage.id) {
+              <option [value]="stage.id">{{ stage.name }}</option>
+            }
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="educationRegionId">Education Region *</label>
+          <select id="educationRegionId" formControlName="educationRegionId" class="form-control">
+            <option value="">-- Select Education Region --</option>
+            @for (region of educationRegions; track region.id) {
+              <option [value]="region.id">{{ region.name }}</option>
+            }
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Logo -->
+    <div class="form-section">
+      <h3>School Logo</h3>
+      <div class="form-group">
+        @if (logoPreview) {
+          <div class="logo-preview">
+            <img [src]="logoPreview" class="logo-preview-image" />
+            <button type="button" class="btn-remove-logo" (click)="removeLogo()">×</button>
+          </div>
+        }
+        <input type="file" (change)="onFileSelected($event)" accept="image/*" />
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="form-actions">
+      <button type="button" routerLink="/schools" class="btn btn-secondary" [disabled]="loading">Cancel</button>
+      <button type="submit" class="btn btn-primary" [disabled]="schoolForm.invalid || loading">
+        @if (loading) { Updating... } @else { Update School }
+      </button>
+    </div>
+  </form>
+
+  @if (loading) {
+    <div class="loading-overlay">
+      <div class="loading-spinner">Processing...</div>
+    </div>
+  }
+</div>

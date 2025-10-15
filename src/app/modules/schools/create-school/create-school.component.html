@@ -1,0 +1,234 @@
+<div class="create-container">
+  <div class="header">
+    <h2>Create New School</h2>
+    <button type="button" routerLink="/schools" class="btn btn-secondary">Back to List</button>
+  </div>
+
+  <form [formGroup]="schoolForm" (ngSubmit)="submit()" class="school-form">
+
+    <!-- Basic Information Section -->
+    <div class="form-section">
+      <h3>Basic Information</h3>
+
+      <div class="form-row">
+        <!-- School Name (English) -->
+        <div class="form-group">
+          <label for="name">School Name (English) *</label>
+          <input
+            id="name"
+            type="text"
+            formControlName="name"
+            class="form-control"
+            [class.is-invalid]="schoolForm.get('name')?.invalid && schoolForm.get('name')?.touched"
+            placeholder="Enter school name in English">
+
+          @if (schoolForm.get('name')?.invalid && schoolForm.get('name')?.touched) {
+            <div class="error-message">
+              School name in English is required
+            </div>
+          }
+        </div>
+
+        <!-- School Name (Arabic) -->
+        <div class="form-group">
+          <label for="nameAr">School Name (Arabic)</label>
+          <input
+            id="nameAr"
+            type="text"
+            formControlName="nameAr"
+            class="form-control"
+            placeholder="Enter school name in Arabic">
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact Information Section -->
+    <div class="form-section">
+      <h3>Contact Information</h3>
+
+      <div class="form-row">
+        <!-- Contact Email -->
+        <div class="form-group">
+          <label for="contactEmail">Contact Email</label>
+          <input
+            id="contactEmail"
+            type="email"
+            formControlName="contactEmail"
+            class="form-control"
+            [class.is-invalid]="schoolForm.get('contactEmail')?.invalid && schoolForm.get('contactEmail')?.touched"
+            placeholder="contact@school.com">
+
+          @if (schoolForm.get('contactEmail')?.invalid && schoolForm.get('contactEmail')?.touched) {
+            <div class="error-message">
+              Please enter a valid email address
+            </div>
+          }
+        </div>
+
+        <!-- Contact Phone -->
+        <div class="form-group">
+          <label for="contactPhone">Contact Phone</label>
+          <input
+            id="contactPhone"
+            type="tel"
+            formControlName="contactPhone"
+            class="form-control"
+            placeholder="+1234567890">
+        </div>
+      </div>
+    </div>
+
+    <!-- Address Information Section -->
+    <div class="form-section">
+      <h3>Address Information</h3>
+
+      <div class="form-row">
+        <!-- Address (English) -->
+        <div class="form-group">
+          <label for="address">Address (English) *</label>
+          <textarea
+            id="address"
+            formControlName="address"
+            class="form-control"
+            [class.is-invalid]="schoolForm.get('address')?.invalid && schoolForm.get('address')?.touched"
+            placeholder="Enter school address in English"
+            rows="3"></textarea>
+
+          @if (schoolForm.get('address')?.invalid && schoolForm.get('address')?.touched) {
+            <div class="error-message">
+              Address in English is required
+            </div>
+          }
+        </div>
+
+        <!-- Address (Arabic) -->
+        <div class="form-group">
+          <label for="addressAr">Address (Arabic)</label>
+          <textarea
+            id="addressAr"
+            formControlName="addressAr"
+            class="form-control"
+            placeholder="Enter school address in Arabic"
+            rows="3"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- Education Information Section -->
+    <div class="form-section">
+      <h3>Education Information</h3>
+
+      <div class="form-row">
+        <!-- Education Stage -->
+        <div class="form-group">
+          <label for="educationStageId">Education Stage *</label>
+          <select
+            id="educationStageId"
+            formControlName="educationStageId"
+            class="form-control"
+            [class.is-invalid]="schoolForm.get('educationStageId')?.invalid && schoolForm.get('educationStageId')?.touched">
+            <option value="">-- Select Education Stage --</option>
+            @for (stage of educationStages; track stage.id) {
+              <option [value]="stage.id">
+                {{ stage.name }}
+              </option>
+            }
+          </select>
+
+          @if (schoolForm.get('educationStageId')?.invalid && schoolForm.get('educationStageId')?.touched) {
+            <div class="error-message">
+              Education Stage is required
+            </div>
+          }
+        </div>
+
+        <!-- Education Region -->
+        <div class="form-group">
+          <label for="educationRegionId">Education Region *</label>
+          <select
+            id="educationRegionId"
+            formControlName="educationRegionId"
+            class="form-control"
+            [class.is-invalid]="schoolForm.get('educationRegionId')?.invalid && schoolForm.get('educationRegionId')?.touched">
+            <option value="">-- Select Education Region --</option>
+            @for (region of educationRegions; track region.id) {
+              <option [value]="region.id">
+                {{ region.name }}
+              </option>
+            }
+          </select>
+
+          @if (schoolForm.get('educationRegionId')?.invalid && schoolForm.get('educationRegionId')?.touched) {
+            <div class="error-message">
+              Education Region is required
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Logo Upload Section -->
+    <div class="form-section">
+      <h3>School Logo</h3>
+
+      <div class="form-group">
+        <label>Upload School Logo</label>
+        <div class="file-upload-section">
+          <!-- Logo Preview -->
+          @if (logoPreview) {
+            <div class="logo-preview">
+              <img [src]="logoPreview" alt="School logo preview" class="logo-preview-image">
+              <button type="button" class="btn-remove-logo" (click)="removeLogo()">×</button>
+            </div>
+          }
+
+          <!-- File Input -->
+          <div class="file-input-wrapper">
+            <input
+              type="file"
+              id="logoUpload"
+              (change)="onFileSelected($event)"
+              accept="image/*"
+              class="file-input">
+            <label for="logoUpload" class="file-input-label">
+              <span class="upload-icon">📁</span>
+              Choose Logo File
+            </label>
+          </div>
+
+          <small class="file-hint">Supported formats: JPEG, PNG, GIF, WebP. Max size: 5MB</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Form Actions -->
+    <div class="form-actions">
+      <button
+        type="button"
+        routerLink="/schools"
+        class="btn btn-secondary"
+        [disabled]="loading">
+        Cancel
+      </button>
+
+      <button
+        type="submit"
+        class="btn btn-primary"
+        [disabled]="schoolForm.invalid || loading">
+        @if (loading) {
+          <span class="spinner"></span>
+          Creating...
+        } @else {
+          Create School
+        }
+      </button>
+    </div>
+  </form>
+
+  <!-- Loading Overlay -->
+  @if (loading) {
+    <div class="loading-overlay">
+      <div class="loading-spinner">Processing...</div>
+    </div>
+  }
+</div>

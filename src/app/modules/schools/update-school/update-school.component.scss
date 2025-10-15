@@ -1,0 +1,238 @@
+.form-center {
+    background-color: inherit;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-content: center;
+}
+
+.form-center .form-header {
+    width: 100%;
+}
+
+.form-center .form-header .form-container {
+    background-color: var(--form-color-erp);
+    width: 100%;
+    overflow: hidden;
+}
+
+.form-center .form-header .form-container .form-steps {
+    display: flex;
+    border-bottom: solid var(--border-color-erp) 2px;
+    margin-bottom: 10px;
+}
+
+.form-center .form-header .form-container .form-steps h3 {
+    margin: 10px;
+}
+
+.form-center .form-header .form-container .form-content {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.form-center .form-header .form-container .form-content .form {
+    width: 98%;
+}
+
+.form-center .form-header .form-container .form-content .form label,
+.form-center .form-header .form-container .form-content .form input {
+    display: block;
+}
+
+.form-center .form-header .form-container .form-content .form label {
+    color: var(--form-text-color-erp);
+    margin: 5px 0;
+}
+
+.form-center .form-header .form-container .form-content .form .step-one {
+    width: 100%;
+}
+
+.form-center .form-header .form-container .form-content .form .step-cont.one .form-group {
+    width: 100%;
+    margin: 15px 0;
+}
+
+.form-center .form-header .form-container .form-content .form .step-cont.one .form-group input {
+    width: 100%;
+}
+
+.form-center .form-header .form-container .form-content .form .input-continer {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 50px;
+}
+
+.form-center .form-header .form-container .form-content .form .btn-continer {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+      direction: ltr;
+}
+
+.form-center .form-header .form-container .form-content .form .btn-continer .btn-primary {
+    transition: .3s ease;
+}
+
+.form-center .form-header .form-container .form-content .form .btn-continer .btn-primary i {
+    margin: 0 5px;
+}
+
+.form-center .form-header .form-container .form-content .form .btn-continer .btn-primary:hover {
+    transform: scale(1.07);
+}
+
+.form-center .form-header .form-container .form-steps .step {
+    position: relative;
+    color: var(--step-color-erp);
+    padding-bottom: 5px;
+}
+
+.form-center .form-header .form-container .form-steps .step.active {
+    color: var(--step-active-color-erp);
+}
+
+.form-center .form-header .form-container .form-steps .step.active::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    right:  0;
+    height: 1px;
+    background-color: var(--step-active-color-erp);
+    animation-duration: .3s;
+    animation: width-animation 0.4s ease forwards;
+}
+
+.form-center .form-header .form-container .form-content .form .step-cont.active {
+    position: relative;
+    animation: positipn-animation 0.4s ease forwards;
+}
+
+.form-center .form-header .form-container .form-content .form .step-cont.non-active {
+    position: relative;
+    left: 200px;
+}
+
+.form-center .form-header .form-name {
+    margin: 20px 0;
+}
+
+/* ---------------- ANIMATIONS ---------------- */
+@keyframes positipn-animation {
+    from {
+        left:  500px;
+        opacity: 0;
+    }
+    to {
+        left: 0;
+        opacity: 1;
+    }
+}
+
+@keyframes width-animation {
+    from {
+        width: 0;
+    }
+    to {
+        width: 100%;
+    }
+}
+
+.form-center .form-header .form-container .form-steps .icon i {
+    color: var(--step-color-erp);
+}
+
+.form-center .form-header .form-container .form-steps .icon.active i {
+    color: var(--step-active-color-erp);
+}
+
+.form-center .form-header .form-container .form-steps .first {
+    position: relative;
+    left: 10px;
+}
+
+.form-center .form-header .form-container .form-content .form .lable-file {
+    width: 100%;
+    position: relative;
+}
+
+.form-center .form-header .form-container .form-content .form .lable-file .upload {
+    width: 100%;
+    border-radius: 10px;
+    border: dashed var(--border-color-erp) 2px;
+    transition: 1s ease;
+    height: 240px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 10px 0;
+}
+
+.form-center .form-header .form-container .form-content .form .lable-file .upload:hover {
+    border: dashed var(--border-color-foucs-erp) 2px;
+}
+
+.form-center .form-header .form-container .form-content .form .lable-file .upload .upload-content .upload-icon {
+    width: 100%;
+    text-align: center;
+}
+
+.form-center .form-header .form-container .form-content .form .lable-file .images-cont {
+    position: absolute;
+    width: 100%;
+    left: 0;
+    bottom: 0;
+    overflow: hidden;
+    display: flex;
+}
+
+.form-center .form-header .form-container .form-content .form .lable-file .images-cont .img-item {
+    width: 200px;
+    overflow: hidden;
+    height: 200px;
+    margin: 10px;
+}
+
+.form-center .form-header .form-container .form-content .form .lable-file .images-cont .img-item img {
+    width: 200px;
+    height: 200px;
+}
+
+.form-center .form-header .form-container .form-content .form .preview {
+    width: 100px;
+    overflow: hidden;
+}
+
+.form-center .form-header .form-container .form-content .form .finish {
+    width: 100%;
+    height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.form-center .form-header .form-container .form-content .form .finish h1 {
+    width: 100%;
+    text-align: center;
+}
+
+.form-center .form-header .form-container .form-content .form .finish h1 i {
+    color: green;
+    margin-top: 10px;
+}
+
+.form-center .form-header .form-container .form-content .form .finish h2 {
+    margin-top: 10px;
+    width: 100%;
+    text-align: center;
+}
+
+.form-center .form-header .form-container .form-content .form .finish h3 {
+    margin-top: 10px;
+    color: var(--form-text-color-erp);
+}

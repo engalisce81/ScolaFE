@@ -1,0 +1,35 @@
+<div class="update-container">
+  <div class="header">
+    <h2>Edit Study Room</h2>
+    <button type="button" routerLink="/studyrooms" class="btn btn-secondary">Back to List</button>
+  </div>
+
+  <form [formGroup]="studyRoomForm" (ngSubmit)="submit()" class="studyroom-form">
+    <div class="form-section">
+      <h3>Basic Information</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="name">Study Room Name (English) *</label>
+          <input id="name" type="text" formControlName="name" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label for="nameAr">Study Room Name (Arabic)</label>
+          <input id="nameAr" type="text" formControlName="nameAr" class="form-control" />
+        </div>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" routerLink="/studyrooms" class="btn btn-secondary" [disabled]="loading">Cancel</button>
+      <button type="submit" class="btn btn-primary" [disabled]="studyRoomForm.invalid || loading">
+        @if (loading) { Updating... } @else { Update Study Room }
+      </button>
+    </div>
+  </form>
+
+  @if (loading) {
+    <div class="loading-overlay">
+      <div class="loading-spinner">Processing...</div>
+    </div>
+  }
+</div>

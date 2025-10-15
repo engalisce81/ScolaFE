@@ -1,0 +1,112 @@
+<div class="update-container">
+  <div class="header">
+    <h2>Update Education Subject</h2>
+    <button type="button" routerLink="/educationsubjects" class="btn btn-secondary">Back to List</button>
+  </div>
+
+  @if (loading) {
+    <div class="loading-spinner">
+      <div class="spinner"></div>
+      <p>Loading subject data...</p>
+    </div>
+  } @else {
+    <form [formGroup]="subjectForm" (ngSubmit)="submit()" class="subject-form">
+      <div class="form-section">
+        <h3>Basic Information</h3>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Subject Name (English) *</label>
+            <input formControlName="name" class="form-control" placeholder="Enter subject name in English" />
+            @if (subjectForm.get('name')?.invalid && subjectForm.get('name')?.touched) {
+              <div class="error-message">Subject name in English is required</div>
+            }
+          </div>
+
+          <div class="form-group">
+            <label>Subject Name (Arabic)</label>
+            <input formControlName="nameAr" class="form-control" placeholder="Enter subject name in Arabic" />
+          </div>
+        </div>
+
+        <!-- 🟢 رفع الصورة -->
+        <div class="form-row">
+          <div class="form-group">
+            <label>Logo Image</label>
+            <input type="file" (change)="onFileSelected($event)" class="form-control" accept="image/*" />
+            @if (uploading) {
+              <div class="text-info mt-1">Uploading...</div>
+            }
+            @if (subjectForm.get('logoUrl')?.value) {
+              <div class="image-preview">
+                <img [src]="subjectForm.get('logoUrl')?.value" alt="Preview" class="preview-image" />
+                <button type="button" class="btn-remove-image" (click)="removeImage()">×</button>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- 🟢 علاقات -->
+      <div class="form-section">
+        <h3>Relations</h3>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Education Stages *</label>
+            <div class="checkbox-list" formArrayName="educationStageIds">
+              @for(stage of educationStages; track stage.id; let i = $index) {
+                <div class="checkbox-item">
+                  <label class="checkbox-label">
+                    <input type="checkbox" [formControlName]="i" [value]="stage.id" />
+                    <span class="checkmark">
+                      <span class="check-icon">✓</span>
+                      <span class="uncheck-icon">✗</span>
+                    </span>
+                    {{ stage.name }}
+                  </label>
+                </div>
+              }
+            </div>
+            @if (subjectForm.get('educationStageIds')?.invalid && subjectForm.get('educationStageIds')?.touched) {
+              <div class="error-message">Please select at least one education stage</div>
+            }
+          </div>
+
+          <div class="form-group">
+            <label>Grade Levels *</label>
+            <div class="checkbox-list" formArrayName="gradeLevelIds">
+              @for(grade of gradeLevels; track grade.id; let i = $index) {
+                <div class="checkbox-item">
+                  <label class="checkbox-label">
+                    <input type="checkbox" [formControlName]="i" [value]="grade.id" />
+                    <span class="checkmark">
+                      <span class="check-icon">✓</span>
+                      <span class="uncheck-icon">✗</span>
+                    </span>
+                    {{ grade.name }}
+                  </label>
+                </div>
+              }
+            </div>
+            @if (subjectForm.get('gradeLevelIds')?.invalid && subjectForm.get('gradeLevelIds')?.touched) {
+              <div class="error-message">Please select at least one grade level</div>
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" routerLink="/educationsubjects" class="btn btn-secondary" [disabled]="saving">Cancel</button>
+
+        <button type="submit" class="btn btn-primary" [disabled]="subjectForm.invalid || saving">
+          @if (saving) {
+            <span class="spinner"></span> Updating...
+          } @else {
+            Update Education Subject
+          }
+        </button>
+      </div>
+    </form>
+  }
+</div>

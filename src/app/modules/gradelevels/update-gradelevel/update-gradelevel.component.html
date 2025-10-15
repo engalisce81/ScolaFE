@@ -1,0 +1,48 @@
+<div class="update-container">
+  <div class="header">
+    <h2>Edit Grade Level</h2>
+    <button type="button" routerLink="/gradelevels" class="btn btn-secondary">Back to List</button>
+  </div>
+
+  <form [formGroup]="gradeLevelForm" (ngSubmit)="submit()" class="gradelevel-form">
+    <div class="form-section">
+      <h3>Basic Information</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="name">Grade Level Name (English) *</label>
+          <input id="name" type="text" formControlName="name" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label for="nameAr">Grade Level Name (Arabic)</label>
+          <input id="nameAr" type="text" formControlName="nameAr" class="form-control" />
+        </div>
+      </div>
+
+      <!-- Education Stage Dropdown -->
+      <div class="form-row">
+        <div class="form-group">
+          <label for="educationStageId">Education Stage *</label>
+          <select id="educationStageId" formControlName="educationStageId" class="form-control">
+            <option value="">-- Select Education Stage --</option>
+            @for (stage of educationStages; track stage.id) {
+              <option [value]="stage.id">{{ stage.name }} </option>
+            }
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" routerLink="/gradelevels" class="btn btn-secondary" [disabled]="loading">Cancel</button>
+      <button type="submit" class="btn btn-primary" [disabled]="gradeLevelForm.invalid || loading">
+        @if (loading) { Updating... } @else { Update Grade Level }
+      </button>
+    </div>
+  </form>
+
+  @if (loading) {
+    <div class="loading-overlay">
+      <div class="loading-spinner">Processing...</div>
+    </div>
+  }
+</div>

@@ -1,0 +1,99 @@
+<div class="create-container">
+  <div class="header">
+    <h2>Create New Education Subject</h2>
+    <button type="button" routerLink="/educationsubjects" class="btn btn-secondary">Back to List</button>
+  </div>
+
+  <form [formGroup]="subjectForm" (ngSubmit)="submit()" class="subject-form">
+    <div class="form-section">
+      <h3>Basic Information</h3>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Subject Name (English) *</label>
+          <input formControlName="name" class="form-control" placeholder="Enter subject name in English" />
+        </div>
+
+        <div class="form-group">
+          <label>Subject Name (Arabic)</label>
+          <input formControlName="nameAr" class="form-control" placeholder="Enter subject name in Arabic" />
+        </div>
+      </div>
+
+      <!-- 🟢 رفع الصورة -->
+      <div class="form-row">
+        <div class="form-group">
+          <label>Logo Image</label>
+          <input type="file" (change)="onFileSelected($event)" class="form-control" accept="image/*" />
+          @if (uploading) {
+            <div class="text-info mt-1">Uploading...</div>
+          }
+          @if (subjectForm.get('logoUrl')?.value) {
+            <img [src]="subjectForm.get('logoUrl')?.value" alt="Preview" style="max-width:150px;margin-top:10px;border-radius:8px;" />
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- 🟢 علاقات -->
+    <div class="form-section">
+      <h3>Relations</h3>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Education Stages *</label>
+          <div class="checkbox-list" formArrayName="educationStageIds">
+            @for(stage of educationStages; track stage.id; let i = $index) {
+              <div class="checkbox-item">
+                <label class="checkbox-label">
+                  <input type="checkbox" [formControlName]="i" [value]="stage.id" />
+                  <span class="checkmark">
+                    <span class="check-icon">✓</span>
+                    <span class="uncheck-icon">✗</span>
+                  </span>
+                  {{ stage.name }}
+                </label>
+              </div>
+            }
+          </div>
+          @if (subjectForm.get('educationStageIds')?.invalid && subjectForm.get('educationStageIds')?.touched) {
+            <div class="error-message">Please select at least one education stage</div>
+          }
+        </div>
+
+        <div class="form-group">
+          <label>Grade Levels *</label>
+          <div class="checkbox-list" formArrayName="gradeLevelIds">
+            @for(grade of gradeLevels; track grade.id; let i = $index) {
+              <div class="checkbox-item">
+                <label class="checkbox-label">
+                  <input type="checkbox" [formControlName]="i" [value]="grade.id" />
+                  <span class="checkmark">
+                    <span class="check-icon">✓</span>
+                    <span class="uncheck-icon">✗</span>
+                  </span>
+                  {{ grade.name }}
+                </label>
+              </div>
+            }
+          </div>
+          @if (subjectForm.get('gradeLevelIds')?.invalid && subjectForm.get('gradeLevelIds')?.touched) {
+            <div class="error-message">Please select at least one grade level</div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" routerLink="/educationsubjects" class="btn btn-secondary" [disabled]="loading">Cancel</button>
+
+      <button type="submit" class="btn btn-primary" [disabled]="subjectForm.invalid || loading">
+        @if (loading) {
+          <span class="spinner"></span> Creating...
+        } @else {
+          Create Education Subject
+        }
+      </button>
+    </div>
+  </form>
+</div>

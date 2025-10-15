@@ -1,0 +1,156 @@
+import type { LookUpDTO } from '../look-up/models';
+import type { ArticalDTO } from '../articales/models';
+import type { ColumnDTO } from '../calss-timetables/models';
+
+export interface ClassTimeTableMySchoolDTO {
+  id?: string;
+  teacherName?: string;
+  departmentName?: string;
+  educationSubjectName?: string;
+  timeTableMySchoolDTO: TimeTableMySchoolDTO;
+}
+
+export interface ClassroomHomeDTO {
+  classroomId?: string;
+  educationStageId?: string;
+  userId?: string;
+  name?: string;
+  teacherName?: string;
+  educationStageName?: string;
+  subscribers: number;
+  logoURl?: string;
+  alreadyJoin: boolean;
+  studyRoomId?: string;
+  studyRoomName?: string;
+}
+
+export interface DepartmentHomeDTO {
+  id?: string;
+  name?: string;
+  educationStages: LookUpDTO[];
+  logoUrl?: string;
+  logoURLs: string[];
+}
+
+export interface EducationSubjectHomeDTO {
+  id?: string;
+  name?: string;
+  departmentId?: string;
+  logoURL?: string;
+  logoTeacherURLs: string[];
+}
+
+export interface HomeCountDTO {
+  skipClassroom: number;
+  maxResultClassroom: number;
+  skipDepartment: number;
+  maxResultDepartment: number;
+  skipEducationStage: number;
+  maxEducationStage: number;
+  skipEducationSubject: number;
+  maxResultEducationSubject: number;
+  skipTeachTalk: number;
+  maxResultTeachTalk: number;
+  skipPrivateclass: number;
+  maxResultPrivateclass: number;
+  skipSchool: number;
+  maaxResultSchool: number;
+  logoURLCount: number;
+}
+
+export interface HomeDTO {
+  classroomCount: number;
+  classroomHomes: ClassroomHomeDTO[];
+  departmentCount: number;
+  departmentHomes: DepartmentHomeDTO[];
+  educationSubjectCount: number;
+  educationSubjects: EducationSubjectHomeDTO[];
+  teachTalkCount: number;
+  teachTalkHomes: TeachTalkHomeDTO[];
+  privateclassesCount: number;
+  privateclassesHomes: PrivateclassesHomeDTO[];
+  schoolCount: number;
+  schoolHomes: SchoolHomeDTO[];
+}
+
+export interface MySchoolAdministrativeStaffDTO {
+  sttafs: SttafMySchoolDTO[];
+}
+
+export interface MySchoolClassTimeTableEducationSubjectGeadeLevelDTO {
+  timeTableMySchoolDTOs: TimeTableMySchoolDTO[];
+}
+
+export interface MySchoolClassTimeTables {
+  classTimeTableMySchoolDTOs: ClassTimeTableMySchoolDTO[];
+}
+
+export interface MySchoolTeachTalksDTO {
+  school: SchoolMySchoolDTO;
+  articalDTOs: ArticalDTO[];
+}
+
+export interface PrivateclassesHomeDTO {
+  id?: string;
+  userId?: string;
+  name?: string;
+  description?: string;
+  educationStageName?: string;
+  subscribers: number;
+  logoURl?: string;
+  alreadyJoin: boolean;
+}
+
+export interface SchoolHomeDTO {
+  id?: string;
+  name?: string;
+  logoURL?: string;
+  alreadyJoin: boolean;
+  departmentId?: string;
+  messagingAreaId?: string;
+  logoUrls: string[];
+}
+
+export interface SchoolMySchoolDTO {
+  id?: string;
+  name?: string;
+  logoURL?: string;
+}
+
+export interface SttafMySchoolDTO {
+  id?: string;
+  name?: string;
+  roleName?: string;
+  departmentName?: string;
+}
+
+export interface StudentInfoDTO {
+  userId?: string;
+  name?: string;
+  imgURL?: string;
+  educationStageId?: string;
+  educationStageName?: string;
+  gradeLevelId?: string;
+  gradeLevelName?: string;
+  studyRoomId?: string;
+  studyRoomName?: string;
+}
+
+export interface TeachTalkHomeDTO {
+  id?: string;
+  userId?: string;
+  nameHowCreate?: string;
+  description?: string;
+  logoURl?: string;
+}
+
+export interface TeachingSttafMySchoolDTO {
+  sttafs: SttafMySchoolDTO[];
+}
+
+export interface TimeTableMySchoolDTO {
+  id?: string;
+  tableName?: string;
+  url?: string;
+  table: ColumnDTO[];
+}
