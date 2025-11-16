@@ -49,6 +49,20 @@ function configureRoutes(routesService: RoutesService) {
         order: 6,
         layout: eLayoutType.application,
       },
+      {
+        path: 'educationregions',
+        name: 'EducationRegions',
+        iconClass: 'fas fa-city',
+        order: 7,
+        layout: eLayoutType.application,
+      },
+      {
+        path: 'conditionterms',
+        name: 'Condition & terms',
+        iconClass: 'fas fa-city',
+        order: 8,
+        layout: eLayoutType.application,
+      },
     ]);
   };
 }

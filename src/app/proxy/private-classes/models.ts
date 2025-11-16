@@ -1,15 +1,16 @@
 import type { AccountVisibility } from '../acount-customs/models';
 import type { AuditedEntityDto } from '@abp/ng.core';
+import type { LookUpDTO } from '../look-up/models';
 
 export interface CreateUpdatePrivateClassDTO {
   userId?: string;
   logoURL?: string;
   name: string;
   description?: string;
-  educationStageId?: string;
   isAcceptEnter: boolean;
   isMychoolOnly: boolean;
   privateClassVisibilities: AccountVisibility[];
+  educationStageIds: string[];
 }
 
 export interface CreateUpdatePrivateClassSubscribeDTO {
@@ -23,10 +24,10 @@ export interface PrivateClassDTO extends AuditedEntityDto<string> {
   logoURL?: string;
   name?: string;
   description?: string;
-  educationStageId?: string;
   isAcceptEnter: boolean;
   isMychoolOnly: boolean;
   privateClassVisibilities: AccountVisibility[];
+  educationStages: LookUpDTO[];
 }
 
 export interface PrivateClassSubscribeDTO extends AuditedEntityDto<string> {
@@ -37,6 +38,7 @@ export interface PrivateClassSubscribeDTO extends AuditedEntityDto<string> {
 
 export interface PrivateclassMobDTO {
   privateClassId?: string;
+  nameCreator?: string;
   name?: string;
   logoURL?: string;
   logoURLSubscribers: string[];

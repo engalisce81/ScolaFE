@@ -45,6 +45,14 @@ export class MessageService {
     { apiName: this.apiName,...config });
   
 
+  toggleActiveMessagingArea = (areaId: string, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, void>({
+      method: 'POST',
+      url: `/api/app/message/toggle-active-messaging-area/${areaId}`,
+    },
+    { apiName: this.apiName,...config });
+  
+
   updateMessageByIdAndInput = (id: string, input: CreateUpdateMessageDTO, config?: Partial<Rest.Config>) =>
     this.restService.request<any, MessageDTO>({
       method: 'PUT',

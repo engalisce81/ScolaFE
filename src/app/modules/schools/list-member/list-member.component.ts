@@ -4,6 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { EducationStageDTO, EducationStageService, GradeLevelDTO, GradeLevelService } from '@proxy/education-stages';
 import { LookUpDTO } from '@proxy/look-up';
 import { StudentInfoDTO, TeachingSttafMySchoolDTO, MySchoolAdministrativeStaffDTO, ScolaMobileService } from '@proxy/scola-mobiles';
+import { SocialCaseDTO, SocialCaseService } from '@proxy/social-cases';
 import { Subscription } from 'rxjs';
 
 @Component({
@@ -19,7 +20,7 @@ export class ListMemberComponent {
   loading = false;
   
   // 🟢 بيانات الطلاب
-  studentsData: PagedResultDto<StudentInfoDTO> | null = null;
+  studentsData: PagedResultDto<SocialCaseDTO> | null = null;
   
   // 🟢 بيانات الهيئات
   administrativeStaff: MySchoolAdministrativeStaffDTO | null = null;
@@ -47,7 +48,8 @@ export class ListMemberComponent {
     private educationStageService: EducationStageService,
     private gradeLevelService: GradeLevelService,
     private route: ActivatedRoute,
-    private router: Router
+    private router: Router,
+    private socialCase :SocialCaseService
   ) {}
 
   ngOnInit(): void {
@@ -145,13 +147,16 @@ export class ListMemberComponent {
     const skipCount = (this.currentPage - 1) * this.pageSize;
     
     this.subscriptions.add(
-      this.scolaMobileService
-        .getStudentInSchoolBySchoolIdAndEducationStageIdAndGradeLevelIdAndSkipCountAndMaxCount(
+      this.socialCase
+        .getStudentsByStageAndFilters(
           this.schoolId,
-          this.selectedEducationStageId || undefined,
-          this.selectedGradeLevelId || undefined,
+          this.selectedEducationStageId,
+          null,
+          null,
+          false,
           skipCount,
-          this.pageSize
+          this.pageSize,
+          ""
         )
         .subscribe({
           next: (data) => {

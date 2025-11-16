@@ -1,0 +1,33 @@
+.upload-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #f9fafb;
+  border: 1px solid #e5e7eb;
+  padding: 6px 10px;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.upload-container:hover {
+  background-color: #f3f4f6;
+}
+
+.upload-container input[type="file"] {
+  cursor: pointer;
+}
+
+.upload-container button {
+  background-color: #16a34a;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.3s;
+}
+
+.upload-container button:hover {
+  background-color: #15803d;
+}

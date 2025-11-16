@@ -20,6 +20,11 @@
   </button>
 
   <!-- زر الإنشاء مع أيقونة -->
+   <div class="upload-container">
+  <input type="file" (change)="onFileSelected($event)" accept=".xlsx,.xls" />
+  <button (click)="uploadFile()" [disabled]="!selectedFile">Upload Excel</button>
+</div>
+
   <button routerLink="/schools/create" class="btn btn-create" title="Create">
     <i class="bi bi-plus-circle me-1"></i> Create
   </button>

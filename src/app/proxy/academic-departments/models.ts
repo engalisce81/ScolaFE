@@ -32,6 +32,9 @@ export interface CreateUpdateAcademicDepartmentHeadDTO {
 export interface DepartmentHomeDTO {
   id?: string;
   name?: string;
+  messagingAreaId?: string;
+  messagingAreaName?: string;
+  messagingAreaNonActive: boolean;
   logoURL?: string;
   logoURLs: string[];
 }
@@ -43,6 +46,8 @@ export interface DepartmentInfoDTO {
   roles?: string;
   departmentId?: string;
   departmentName?: string;
+  isGenralSupervisor: boolean;
+  isRegulerSupervisor: boolean;
   mesaginAreaId?: string;
 }
 

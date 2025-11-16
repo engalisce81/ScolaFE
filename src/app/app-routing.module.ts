@@ -49,6 +49,19 @@ const routes: Routes = [
     path: 'studyrooms',
     loadChildren: () =>  import('./modules/studyroom/studyroom.module').then(m => m.StudyroomModule),
   },
+  {
+    path: 'educationregions',
+    loadChildren: () =>  import('./modules/education-region/education-region.module').then(m => m.EducationRegionModule),
+  },
+   {
+    path: 'educationregions',
+    loadChildren: () =>  import('./modules/education-region/education-region.module').then(m => m.EducationRegionModule),
+  },
+
+  {
+    path: 'conditionterms',
+    loadChildren: () =>  import('./modules/conditionterms/conditionterms.module').then(m => m.ConditiontermsModule),
+  },
   
   {
     path: 'accountc',

@@ -1,0 +1,67 @@
+/* حاوية رئيسية */
+.editor-container {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 25px 30px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  font-family: "Cairo", sans-serif;
+}
+
+/* العنوان */
+.editor-title {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: #333;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* محرر Quill */
+.quill-box {
+  height: 320px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: #fafafa;
+}
+
+/* زر الحفظ */
+.actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.save-btn {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: 0.3s ease;
+
+  &:hover {
+    background-color: #0056b3;
+  }
+
+  &:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+  }
+}
+
+/* رسالة النتيجة */
+.message {
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 500;
+  margin-top: 15px;
+  color: #333;
+
+  &::before {
+    content: "🔔 ";
+  }
+}

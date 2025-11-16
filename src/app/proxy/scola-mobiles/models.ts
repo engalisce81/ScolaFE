@@ -20,6 +20,7 @@ export interface ClassroomHomeDTO {
   subscribers: number;
   logoURl?: string;
   alreadyJoin: boolean;
+  alreadyRequest: boolean;
   studyRoomId?: string;
   studyRoomName?: string;
 }
@@ -27,6 +28,9 @@ export interface ClassroomHomeDTO {
 export interface DepartmentHomeDTO {
   id?: string;
   name?: string;
+  messaginAreaId?: string;
+  messagingAreaName?: string;
+  messagingAreaNonActive: boolean;
   educationStages: LookUpDTO[];
   logoUrl?: string;
   logoURLs: string[];
@@ -93,12 +97,14 @@ export interface MySchoolTeachTalksDTO {
 export interface PrivateclassesHomeDTO {
   id?: string;
   userId?: string;
+  nameCreator?: string;
   name?: string;
   description?: string;
   educationStageName?: string;
   subscribers: number;
   logoURl?: string;
   alreadyJoin: boolean;
+  alreadyRequest: boolean;
 }
 
 export interface SchoolHomeDTO {
@@ -108,6 +114,7 @@ export interface SchoolHomeDTO {
   alreadyJoin: boolean;
   departmentId?: string;
   messagingAreaId?: string;
+  messigingAreaIsNoTActive: boolean;
   logoUrls: string[];
 }
 
@@ -122,6 +129,7 @@ export interface SttafMySchoolDTO {
   name?: string;
   roleName?: string;
   departmentName?: string;
+  logoUrl?: string;
 }
 
 export interface StudentInfoDTO {
@@ -152,5 +160,9 @@ export interface TimeTableMySchoolDTO {
   id?: string;
   tableName?: string;
   url?: string;
+  gradeLevelId?: string;
+  gradeLevelName?: string;
+  educationStageId?: string;
+  educationStageName?: string;
   table: ColumnDTO[];
 }

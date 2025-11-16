@@ -1,16 +1,16 @@
 import type { AggregateRoot, Entity } from '../models';
 
-export interface AuditedAggregateRoot<TKey> extends CreationAuditedAggregateRoot {
+export interface AuditedAggregateRoot<TKey> extends CreationAuditedAggregateRoot<TKey> {
   lastModificationTime?: string;
   lastModifierId?: string;
 }
 
-export interface AuditedEntity<TKey> extends CreationAuditedEntity{
+export interface AuditedEntity extends CreationAuditedEntity {
   lastModificationTime?: string;
   lastModifierId?: string;
 }
 
-export interface CreationAuditedAggregateRoot extends AggregateRoot {
+export interface CreationAuditedAggregateRoot<TKey> extends AggregateRoot<TKey> {
   creationTime?: string;
   creatorId?: string;
 }
@@ -20,6 +20,10 @@ export interface CreationAuditedEntity extends Entity {
   creatorId?: string;
 }
 
+export interface CreationAuditedEntity extends Entity {
+  creationTime?: string;
+  creatorId?: string;
+}
 
 export interface FullAuditedAggregateRoot<TKey> extends AuditedAggregateRoot<TKey> {
   isDeleted: boolean;

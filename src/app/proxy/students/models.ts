@@ -26,7 +26,7 @@ export interface StudentDTO extends AuditedEntityDto<string> {
   caseDescription?: string;
 }
 
-export interface EducationalRegion extends AuditedEntity<string> {
+export interface EducationalRegion extends AuditedEntity {
   name?: string;
   nameAr?: string;
   students: Student[];

@@ -1,6 +1,7 @@
 import type { RegisterDto } from '../volo/abp/account/models';
 
 export interface AccountVisibility {
+  key: number;
   roleName?: string;
   isVisible: boolean;
 }

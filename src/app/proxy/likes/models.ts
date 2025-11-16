@@ -9,3 +9,10 @@ export interface LikeDTO extends EntityDto<string> {
   refId?: string;
   isLike: boolean;
 }
+
+export interface LikerUserDTO {
+  userId?: string;
+  userName?: string;
+  profileImage?: string;
+  accountType?: string;
+}

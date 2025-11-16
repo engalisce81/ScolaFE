@@ -1,9 +1,9 @@
 <div class="school-members-container">
   <div class="header">
     <h2><i class="fas fa-users"></i> School Members Management</h2>
-    <div class="school-info" *ngIf="schoolId">
+    @if(schoolId){<div class="school-info" >
       <span class="school-badge"><i class="fas fa-school"></i> School ID: {{ schoolId }}</span>
-    </div>
+    </div>}
   </div>
 
   <!-- 🔵 Tabs -->
@@ -64,8 +64,8 @@
           @for (student of studentsData.items; track student.userId) {
             <div class="student-card">
               <div class="student-avatar">
-                <img [src]="student.imgURL || 'assets/images/default-avatar.png'" [alt]="student.name"
-                     (error)="student.imgURL = 'assets/images/default-avatar.png'" />
+                <img [src]="student.logoURL || 'assets/images/default-avatar.png'" [alt]="student.name"
+                     (error)="student.logoURL = 'assets/images/default-avatar.png'" />
               </div>
               <div class="student-info">
                 <h4>{{ student.name || 'Unknown Student' }}</h4>
@@ -102,9 +102,11 @@
           <div class="staff-grid">
             @for (staff of administrativeStaff.sttafs; track staff.id) {
               <div class="staff-card">
-                <div class="staff-avatar">
-                  {{ getInitials(staff.name) }}
-                </div>
+                 <div class="staff-avatar">
+                <img [src]="staff.logoUrl || 'assets/images/default-avatar.png'" [alt]="staff.name"
+                     (error)="staff.logoUrl = 'assets/images/default-avatar.png'" />
+              </div>
+              
                 <div class="staff-info">
                   <h5>{{ staff.name || 'Unknown Staff' }}</h5>
                   <p class="staff-role"><i class="fas fa-id-badge"></i> {{ staff.roleName || 'N/A' }}</p>
@@ -125,9 +127,10 @@
           <div class="staff-grid">
             @for (staff of teachingStaff.sttafs; track staff.id) {
               <div class="staff-card">
-                <div class="staff-avatar">
-                  {{ getInitials(staff.name) }}
-                </div>
+                  <div class="staff-avatar">
+                <img [src]="staff.logoUrl || 'assets/images/default-avatar.png'" [alt]="staff.name"
+                     (error)="staff.logoUrl = 'assets/images/default-avatar.png'" />
+              </div>
                 <div class="staff-info">
                   <h5>{{ staff.name || 'Unknown Teacher' }}</h5>
                   <p class="staff-role"><i class="fas fa-id-badge"></i> {{ staff.roleName || 'N/A' }}</p>

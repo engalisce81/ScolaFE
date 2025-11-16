@@ -1,0 +1,20 @@
+<div class="editor-container">
+  <h2 class="editor-title">📝 الشروط والأحكام</h2>
+
+  <quill-editor
+    [(ngModel)]="htmlContent"
+    [modules]="modules"
+    placeholder="اكتب هنا الشروط والأحكام..."
+    class="quill-box"
+  ></quill-editor>
+
+  <div class="actions">
+    <button class="save-btn" (click)="saveToServer()" [disabled]="isSaving">
+      {{ isSaving ? 'جارٍ الحفظ...' : '💾 حفظ في السيرفر' }}
+    </button>
+  </div>
+
+  @if (message) {
+    <p class="message">{{ message }}</p>
+  }
+</div>

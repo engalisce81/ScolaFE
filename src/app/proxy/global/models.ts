@@ -35,6 +35,7 @@ export interface UserDataDTO {
   imageVisibilitiesDTO: AccountVisibility[];
   schoolId?: string;
   schoolName?: string;
+  schoolUrl?: string;
   educationStageId?: string;
   educationStgeName?: string;
   gradeLevelId?: string;
@@ -43,6 +44,7 @@ export interface UserDataDTO {
   studeyRoomName?: string;
   departmentId?: string;
   departmentName?: string;
+  departmentUrl?: string;
   educationRegionId?: string;
   educationRegionName?: string;
   educationSubjectId?: string;
@@ -54,8 +56,11 @@ export interface UserDataDTO {
   endSubscribeDate?: string;
   departmentMessigingAreaId?: string;
   departmentMessigingAreaName?: string;
+  departmentMessigingAreaIsNoTActive: boolean;
   departmentHeadMessigingAreaId?: string;
   departmentHeadMessigingAreaName?: string;
+  unreadMessageCount: number;
+  isSupervisor: boolean;
 }
 
 export interface UserMobDTO {

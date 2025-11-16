@@ -9,4 +9,5 @@ export interface LookUpPublicationDTO {
   id?: string;
   logoURL?: string;
   description?: string;
+  likeCount: number;
 }

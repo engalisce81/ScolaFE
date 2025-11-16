@@ -1,0 +1,14 @@
+<div class="term-condition-container">
+  <h2 class="title">📜 الشروط والأحكام</h2>
+ <button routerLink="/conditionterms/create">Create</button>
+  @if (isLoading) {
+    <p class="loading">جاري التحميل...</p>
+  } @else if (termCondition?.description) {
+    <div
+      class="term-content"
+      [innerHTML]="termCondition.description"
+    ></div>
+  } @else {
+    <p class="no-data">لا توجد شروط وأحكام حالياً.</p>
+  }
+</div>

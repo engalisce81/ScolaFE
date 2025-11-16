@@ -15,4 +15,5 @@ export interface PublicationDTO {
   description?: string;
   isAttention: boolean;
   referanceId?: string;
+  likeCount: number;
 }

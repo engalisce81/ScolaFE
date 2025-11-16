@@ -1,0 +1,89 @@
+<div class="list-container" style="width: 100%;">
+
+  <!-- Delete confirmation -->
+  @if (showDeleteConfirm) {
+  <div class="delete-confirm-card">
+    <p>Are you sure you want to delete <strong>{{ regionToDelete.name }}</strong>?</p>
+    <div class="delete-confirm-actions">
+      <button class="btn btn-secondary" (click)="cancelDelete()">No</button>
+      <button class="btn btn-danger" (click)="deleteRegion()">Yes</button>
+    </div>
+  </div>
+  }
+
+  <!-- Search and Create -->
+  <div class="toolbar">
+    <input type="text" [(ngModel)]="search" placeholder="Search regions..." class="search-input"
+      (keyup.enter)="onSearchChange()" />
+    <button class="btn btn-search" (click)="onSearchChange()" title="Search">
+      <i class="bi bi-search"></i>
+    </button>
+
+    <!-- زر الإنشاء -->
+    <button routerLink="/educationregions/create" class="btn btn-create" title="Create">
+      <i class="bi bi-plus-circle me-1"></i> Create
+    </button>
+  </div>
+
+  <!-- Loading -->
+  @if (loading) {
+  <div class="loading-container">
+    <div class="spinner"></div>
+    <p class="loading-text">Loading...</p>
+  </div>
+  }
+
+  <!-- Table -->
+  @if (!loading) {
+  @if (educationalRegions.length > 0) {
+  <table class="table" style="width: 100%;">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Name (EN)</th>
+        <th>Name (AR)</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (region of educationalRegions; track region.id; let i = $index) {
+      <tr>
+        <td>{{ (pageIndex - 1) * pageSize + i + 1 }}</td>
+        <td>{{ region.name }}</td>
+        <td>{{ region.nameAr }}</td>
+        <td class="actions">
+          <button [routerLink]="['/educationregions/view', region.id]" class="btn btn-view" title="View">
+            <i class="bi bi-eye"></i>
+          </button>
+          <button [routerLink]="['/educationregions/update', region.id]" class="btn btn-edit" title="Edit">
+            <i class="bi bi-pencil"></i>
+          </button>
+          <button (click)="confirmDelete(region)" class="btn btn-delete" title="Delete">
+            <i class="bi bi-trash"></i>
+          </button>
+        </td>
+      </tr>
+      }
+    </tbody>
+  </table>
+
+  <!-- Pagination -->
+  @if (totalCount > pageSize) {
+  <div class="pagination">
+    <button class="btn btn-previous" [disabled]="pageIndex === 1" (click)="onPageChange(pageIndex - 1)">
+      Previous
+    </button>
+    <button class="btn btn-next" [disabled]="pageIndex >= totalPages" (click)="onPageChange(pageIndex + 1)">
+      Next
+    </button>
+  </div>
+  }
+  }
+  @else {
+  <div class="no-data-message">
+    <p>No regions found.</p>
+  </div>
+  }
+  }
+
+</div>

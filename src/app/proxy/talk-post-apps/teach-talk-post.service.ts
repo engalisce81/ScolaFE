@@ -1,8 +1,8 @@
 import { RestService, Rest } from '@abp/ng.core';
 import type { PagedAndSortedResultRequestDto, PagedResultDto } from '@abp/ng.core';
 import { Injectable } from '@angular/core';
-import type { CreateLikeDTO, LikeDTO } from '../likes/models';
-import type { CreateUpdateTeachTalkPostSereenDTO, MyTeachTalkPostPagedResultScreenDTO, TeachTalkPostScreanDTO } from '../teach-talk-posts/models';
+import type { CreateLikeDTO, LikeDTO, LikerUserDTO } from '../likes/models';
+import type { CreateUpdateTeachTalkPostSereenDTO, MyTeachTalkPostPagedResultScreenDTO, TeachTalkPostDTO, TeachTalkPostScreanDTO } from '../teach-talk-posts/models';
 
 @Injectable({
   providedIn: 'root',
@@ -41,6 +41,23 @@ export class TeachTalkPostService {
     this.restService.request<any, void>({
       method: 'DELETE',
       url: `/api/app/teach-talk-post/${id}`,
+    },
+    { apiName: this.apiName,...config });
+  
+
+  get = (id: string, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, TeachTalkPostDTO>({
+      method: 'GET',
+      url: `/api/app/teach-talk-post/${id}`,
+    },
+    { apiName: this.apiName,...config });
+  
+
+  getLikers = (refId: string, skipCount: number, maxResultCount: number, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, PagedResultDto<LikerUserDTO>>({
+      method: 'GET',
+      url: `/api/app/teach-talk-post/likers/${refId}`,
+      params: { skipCount, maxResultCount },
     },
     { apiName: this.apiName,...config });
   

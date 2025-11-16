@@ -7,6 +7,7 @@ export interface ArticalDTO extends EntityDto<string> {
   logoURL?: string;
   isArtical: boolean;
   alreadyLike: boolean;
+  likeCount: number;
 }
 
 export interface CreateUpdateArticalDTO {

@@ -20,6 +20,7 @@ export class ListSchoolComponent implements OnInit {
   totalCount = 0;
   pageSize = 10;
   pageIndex = 1;
+  selectedFile?: File;
 
   // Delete confirmation state
   showDeleteConfirm = false;
@@ -31,6 +32,23 @@ export class ListSchoolComponent implements OnInit {
     this.loadSchools();
   }
 
+  onFileSelected(event: any) {
+    const file = event.target.files[0];
+    if (file) {
+      this.selectedFile = file;
+    }}
+
+      uploadFile() {
+
+       if(this.selectedFile){ 
+        this.schoolService.readExcel(this.selectedFile).subscribe({
+          next:(res)=>{this.loadSchools()},
+          error:()=>{console.log("error")}
+        });
+        
+      }
+
+      }
   loadSchools(): void {
     this.loading = true;
     const skipCount = (this.pageIndex - 1) * this.pageSize;

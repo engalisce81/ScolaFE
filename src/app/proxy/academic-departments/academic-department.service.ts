@@ -4,7 +4,6 @@ import type { PagedAndSortedResultRequestDto, PagedResultDto } from '@abp/ng.cor
 import { Injectable } from '@angular/core';
 import type { PublicationMobDTO } from '../classrooms/models';
 import type { LookUpDTO } from '../look-up/models';
-import type { UnitDTO } from '../units/models';
 import type { CreateUpdateVisitationDTO, Visitation, VisitationDTO } from '../visitations/models';
 
 @Injectable({
@@ -116,15 +115,6 @@ export class AcademicDepartmentService {
     { apiName: this.apiName,...config });
   
 
-  getUnitWithSchoolDepartmentBySkipCountAndMaxResultCountAndSchoolIdAndDepartmentId = (skipCount: number, maxResultCount: number, schoolId: string, departmentId: string, config?: Partial<Rest.Config>) =>
-    this.restService.request<any, PagedResultDto<UnitDTO>>({
-      method: 'GET',
-      url: '/api/app/academic-department/unit-with-school-department',
-      params: { skipCount, maxResultCount, schoolId, departmentId },
-    },
-    { apiName: this.apiName,...config });
-  
-
   getVisitation = (id: string, config?: Partial<Rest.Config>) =>
     this.restService.request<any, VisitationDTO>({
       method: 'GET',
@@ -133,11 +123,11 @@ export class AcademicDepartmentService {
     { apiName: this.apiName,...config });
   
 
-  getVisitationList = (skipCount: number, maxResultCount: number, departmentId: string, config?: Partial<Rest.Config>) =>
+  getVisitationList = (skipCount: number, maxResultCount: number, departmentId: string, schoolId: string, config?: Partial<Rest.Config>) =>
     this.restService.request<any, PagedResultDto<VisitationDTO>>({
       method: 'GET',
-      url: `/api/app/academic-department/visitation-list/${departmentId}`,
-      params: { skipCount, maxResultCount },
+      url: '/api/app/academic-department/visitation-list',
+      params: { skipCount, maxResultCount, departmentId, schoolId },
     },
     { apiName: this.apiName,...config });
   

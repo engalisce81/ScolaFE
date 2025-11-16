@@ -56,6 +56,7 @@ export interface RequestMobDTO {
   educatinoStageName?: string;
   isSpecialCase: boolean;
   caseDescrition?: string;
+  isTeacherCanShowCase: boolean;
 }
 
 export interface StudentMobDTO {
@@ -69,6 +70,7 @@ export interface StudentMobDTO {
   educatinoStageName?: string;
   isSpecialCase: boolean;
   caseDescription?: string;
+  isTeacherCanShowCase: boolean;
 }
 
 export interface Classroom extends AuditedAggregateRoot<string> {

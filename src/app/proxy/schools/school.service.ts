@@ -2,6 +2,7 @@ import type { CreateUpdateSchoolDTO, MemberSchoolDTO, SchoolDTO } from './models
 import { RestService, Rest } from '@abp/ng.core';
 import type { PagedAndSortedResultRequestDto, PagedResultDto } from '@abp/ng.core';
 import { Injectable } from '@angular/core';
+import type { IFormFile } from '../microsoft/asp-net-core/http/models';
 import type { SchoolHomeDTO } from '../scola-mobiles/models';
 
 @Injectable({
@@ -37,6 +38,15 @@ export class SchoolService {
     { apiName: this.apiName,...config });
   
 
+  deleteSuperVisorTypeByUserIdAndIsGeneral = (userId: string, IsGeneral: boolean, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, void>({
+      method: 'DELETE',
+      url: `/api/app/school/super-visor-type/${userId}`,
+      params: { isGeneral: IsGeneral },
+    },
+    { apiName: this.apiName,...config });
+  
+
   get = (id: string, config?: Partial<Rest.Config>) =>
     this.restService.request<any, SchoolDTO>({
       method: 'GET',
@@ -50,6 +60,15 @@ export class SchoolService {
       method: 'GET',
       url: '/api/app/school/home-schools',
       params: { search, maxResultCount, skipCount, countUserImage, alreadyJoin },
+    },
+    { apiName: this.apiName,...config });
+  
+
+  getHomeSchoolsPointerBySearchAndMaxResultCountAndSkipCountAndCountUserImage = (search: string, maxResultCount: number, skipCount: number, countUserImage: number, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, PagedResultDto<SchoolHomeDTO>>({
+      method: 'GET',
+      url: '/api/app/school/home-schools-pointer',
+      params: { search, maxResultCount, skipCount, countUserImage },
     },
     { apiName: this.apiName,...config });
   
@@ -85,6 +104,29 @@ export class SchoolService {
     this.restService.request<any, PagedResultDto<string>>({
       method: 'POST',
       url: `/api/app/school/join-to-school/${schoolId}`,
+    },
+    { apiName: this.apiName,...config });
+  
+
+  readExcel = (file: File, config?: Partial<Rest.Config>) => {
+  const formData = new FormData();
+  formData.append('file', file);
+  formData.append('fileName', file.name); // 👈 إضافة اسم الملف
+
+  return this.restService.request<any, void>(
+    {
+      method: 'POST',
+      url: '/api/app/school/read-excel',
+      body: formData,
+    },
+    { apiName: this.apiName, ...config }
+  );
+};
+
+  removeUserFromSchool = (schoolId: string, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, void>({
+      method: 'DELETE',
+      url: `/api/app/school/user-from-school/${schoolId}`,
     },
     { apiName: this.apiName,...config });
   

@@ -7,6 +7,8 @@ export interface ConversationUserDTO {
   name?: string;
   lastMessage?: string;
   sentAt?: string;
+  isRead: boolean;
+  readAt?: string;
 }
 
 export interface CreateUpdateMessageDTO {
@@ -33,4 +35,6 @@ export interface MessageDTO {
   senderTextInfo?: string;
   schoolId?: string;
   sentAt?: string;
+  isRead: boolean;
+  readAt?: string;
 }

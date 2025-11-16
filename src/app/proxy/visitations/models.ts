@@ -12,6 +12,8 @@ export interface CreateUpdateVisitationDTO {
   userId?: string;
   sessionId?: string;
   logoURL?: string;
+  schoolId?: string;
+  departmentId?: string;
 }
 
 export interface Visitation extends AuditedAggregateRoot<string> {
@@ -32,13 +34,17 @@ export interface VisitationDTO extends AuditedEntityDto<string> {
   lessonTitle?: string;
   visitationDate?: string;
   notes?: string;
+  creatorId?: string;
   userId?: string;
   sessionId?: string;
   educationStageId?: string;
   educationSubjectId?: string;
   userName?: string;
+  creatorName?: string;
   sessionName?: string;
   educationStageName?: string;
   educationSubjectName?: string;
   logoURL?: string;
+  logoUserURL?: string;
+  logoUrlCreator?: string;
 }

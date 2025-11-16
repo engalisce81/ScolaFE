@@ -32,6 +32,8 @@
     "@angular/router": "~19.1.0",
     "@angular/service-worker": "~19.1.0",
     "bootstrap-icons": "~1.8.0",
+    "ngx-quill": "^27.0.0",
+    "quill": "^2.0.3",
     "rxjs": "~7.8.0",
     "tslib": "^2.0.0",
     "zone.js": "~0.15.0"

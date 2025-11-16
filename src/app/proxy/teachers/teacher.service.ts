@@ -3,8 +3,6 @@ import { RestService, Rest } from '@abp/ng.core';
 import type { PagedAndSortedResultRequestDto, PagedResultDto } from '@abp/ng.core';
 import { Injectable } from '@angular/core';
 import type { Requst } from '../acount-customs/models';
-import type { UnitTeacher } from '../unit-teachers/models';
-import type { UnitDTO } from '../units/models';
 
 @Injectable({
   providedIn: 'root',
@@ -52,31 +50,6 @@ export class TeacherService {
       method: 'GET',
       url: '/api/app/teacher',
       params: { sorting: input.sorting, skipCount: input.skipCount, maxResultCount: input.maxResultCount },
-    },
-    { apiName: this.apiName,...config });
-  
-
-  getUnitTeacher = (config?: Partial<Rest.Config>) =>
-    this.restService.request<any, PagedResultDto<UnitTeacher>>({
-      method: 'GET',
-      url: '/api/app/teacher/unit-teacher',
-    },
-    { apiName: this.apiName,...config });
-  
-
-  getUnits = (config?: Partial<Rest.Config>) =>
-    this.restService.request<any, PagedResultDto<UnitDTO>>({
-      method: 'GET',
-      url: '/api/app/teacher/units',
-    },
-    { apiName: this.apiName,...config });
-  
-
-  getUnitsWithTeacherBySkipCountAndMaxCountAndUserId = (skipCount: number, maxCount: number, userId: string, config?: Partial<Rest.Config>) =>
-    this.restService.request<any, PagedResultDto<UnitDTO>>({
-      method: 'GET',
-      url: `/api/app/teacher/units-with-teacher/${userId}`,
-      params: { skipCount, maxCount },
     },
     { apiName: this.apiName,...config });
   

@@ -1,12 +1,11 @@
-import type { AccountVisibility } from '../acount-customs/models';
 import type { LookUpPublicationDTO } from '../look-up/models';
-import type { EntityDto, PagedResultDto } from '@abp/ng.core';
+import type { AuditedEntityDto, EntityDto, PagedResultDto } from '@abp/ng.core';
 
 export interface CreateUpdateTeachTalkPostSereenDTO {
   tittle?: string;
   content?: string;
   imageURL?: string;
-  visibilities: AccountVisibility[];
+  isVisible: boolean;
 }
 
 export interface MyProfialTeachTalkPostDTO {
@@ -18,6 +17,7 @@ export interface MyProfialTeachTalkPostDTO {
   roleName?: string;
   schoolName?: string;
   alreadyFollower: boolean;
+  isSupervisor: boolean;
   teachTalksLogoURL: LookUpPublicationDTO[];
   totalCount: number;
 }
@@ -33,6 +33,18 @@ export interface MyTeachTalkPostScreenDTO extends EntityDto<string> {
   tittle?: string;
   content?: string;
   imageURLTeachTalkPost?: string;
+  likeCount: number;
+}
+
+export interface TeachTalkPostDTO extends AuditedEntityDto<string> {
+  schoolId?: string;
+  userId?: string;
+  tittle?: string;
+  content?: string;
+  createdAt?: string;
+  userName?: string;
+  logoUrl?: string;
+  isVisible: boolean;
 }
 
 export interface TeachTalkPostScreanDTO extends EntityDto<string> {
@@ -46,7 +58,7 @@ export interface TeachTalkPostScreanDTO extends EntityDto<string> {
   imageURLTeachTalk?: string;
   isActivity: boolean;
   isLocal: boolean;
-  likesCount: number;
   roleName?: string;
   alreadyLike: boolean;
+  likeCount: number;
 }

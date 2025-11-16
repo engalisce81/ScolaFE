@@ -1,0 +1,75 @@
+<div class="create-container">
+  <div class="header">
+    <h2>Create New Educational Region</h2>
+    <button type="button" routerLink="/educationregions" class="btn btn-secondary">Back to List</button>
+  </div>
+
+  <form [formGroup]="regionForm" (ngSubmit)="submit()" class="region-form">
+
+    <!-- Basic Information Section -->
+    <div class="form-section">
+      <h3>Basic Information</h3>
+
+      <div class="form-row">
+        <!-- Region Name (English) -->
+        <div class="form-group">
+          <label for="name">Region Name (English) *</label>
+          <input
+            id="name"
+            type="text"
+            formControlName="name"
+            class="form-control"
+            [class.is-invalid]="regionForm.get('name')?.invalid && regionForm.get('name')?.touched"
+            placeholder="Enter region name in English">
+
+          @if (regionForm.get('name')?.invalid && regionForm.get('name')?.touched) {
+            <div class="error-message">
+              Region name in English is required
+            </div>
+          }
+        </div>
+
+        <!-- Region Name (Arabic) -->
+        <div class="form-group">
+          <label for="nameAr">Region Name (Arabic)</label>
+          <input
+            id="nameAr"
+            type="text"
+            formControlName="nameAr"
+            class="form-control"
+            placeholder="Enter region name in Arabic">
+        </div>
+      </div>
+    </div>
+
+    <!-- Form Actions -->
+    <div class="form-actions">
+      <button
+        type="button"
+        routerLink="/educationregions"
+        class="btn btn-secondary"
+        [disabled]="loading">
+        Cancel
+      </button>
+
+      <button
+        type="submit"
+        class="btn btn-primary"
+        [disabled]="regionForm.invalid || loading">
+        @if (loading) {
+          <span class="spinner"></span>
+          Creating...
+        } @else {
+          Create Region
+        }
+      </button>
+    </div>
+  </form>
+
+  <!-- Loading Overlay -->
+  @if (loading) {
+    <div class="loading-overlay">
+      <div class="loading-spinner">Processing...</div>
+    </div>
+  }
+</div>

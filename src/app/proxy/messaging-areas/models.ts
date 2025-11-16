@@ -9,6 +9,13 @@ export interface CreateUpdateMessagingAreaDTO {
   schoolId?: string;
 }
 
+export interface CreateUpdateMessagingAreaSuperVisorDto {
+  schoolId?: string;
+  mesagingAreaName?: string;
+  logoUrl?: string;
+  userIds: string[];
+}
+
 export interface MessagingAreaDTO extends AuditedEntityDto<string> {
   name?: string;
   messagingAreaTypeId?: string;
@@ -16,10 +23,40 @@ export interface MessagingAreaDTO extends AuditedEntityDto<string> {
   schoolId?: string;
 }
 
+export interface MessagingAreaListDto {
+  messagingAreaId?: string;
+  messagingAreaName?: string;
+  logoUrl?: string;
+  logoUrls: string[];
+}
+
+export interface MessagingAreaSuperVisorDto {
+  mesaginAreaName?: string;
+  logoUrl?: string;
+  users: UserSelectDto[];
+}
+
+export interface UserSelectDto {
+  userId?: string;
+  userName?: string;
+  logoUrl?: string;
+  isGeneralSupervisor: boolean;
+  isRegulerSupervisor: boolean;
+  isSelected: boolean;
+}
+
+export interface UserSupervisorDto {
+  userId?: string;
+  userName?: string;
+  roleName?: string;
+  logoUrl?: string;
+}
+
 export interface MessagingArea extends AuditedAggregateRoot<string> {
   name?: string;
   messagingAreaRefId?: string;
   schoolId?: string;
+  isNotActive: boolean;
   messagingAreaTypeId?: string;
   messagingAreaType: MessagingAreaType;
   school: School;
