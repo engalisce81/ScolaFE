@@ -180,10 +180,10 @@ export class ListMemberComponent {
     
     this.subscriptions.add(
       this.scolaMobileService
-        .getMyschooladministrativestaffByIdAndSkipCountAndMaxCount(
+        .getMyschooladministrativestaffByIdAndSkipCountAndMaxCountAndSearch(
           this.schoolId,
           skipCount,
-          this.pageSize
+          this.pageSize,""
         )
         .subscribe({
           next: (data) => {
@@ -194,7 +194,6 @@ export class ListMemberComponent {
           error: (err) => {
             console.error('Error loading administrative staff:', err);
             this.loading = false;
-            this.administrativeStaff = { sttafs: [] };
           }
         })
     );
@@ -206,10 +205,12 @@ export class ListMemberComponent {
     
     this.subscriptions.add(
       this.scolaMobileService
-        .getMyschoolteachingsttafByIdAndSkipCountAndMaxCount(
+        .getMyschoolteachingsttafBySchoolIdAndDepartmentIdAndSkipCountAndMaxCountAndSearch(
+          this.schoolId,
           this.schoolId,
           skipCount,
-          this.pageSize
+          this.pageSize,
+          ""
         )
         .subscribe({
           next: (data) => {
@@ -220,7 +221,6 @@ export class ListMemberComponent {
           error: (err) => {
             console.error('Error loading teaching staff:', err);
             this.loading = false;
-            this.teachingStaff = { sttafs: [] };
           }
         })
     );

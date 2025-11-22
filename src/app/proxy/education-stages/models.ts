@@ -1,9 +1,8 @@
 import type { AuditedEntityDto } from '@abp/ng.core';
 import type { AuditedAggregateRoot } from '../volo/abp/domain/entities/auditing/models';
-import type { SchoolEducationStage } from '../school-education-stages/models';
+import type { SchoolEducationStage, SchoolGradeLevel } from '../schools/models';
 import type { Classroom } from '../classrooms/models';
 import type { EducationSubject } from '../education-subjects/models';
-import type { SchoolGradeLevel } from '../school-grade-levels/models';
 import type { ClassTimetable } from '../calss-timetables/models';
 
 export interface CreateUpdateEducationStageDTO {

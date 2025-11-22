@@ -37,7 +37,7 @@ function configureRoutes(routesService: RoutesService) {
       },
       {
         path: 'educationsubjects',
-        name: 'educationsubjects',
+        name: 'Educationsubjects',
         iconClass: 'fas fa-book',
         order: 5,
         layout: eLayoutType.application,
@@ -59,7 +59,7 @@ function configureRoutes(routesService: RoutesService) {
       {
         path: 'conditionterms',
         name: 'Condition & terms',
-        iconClass: 'fas fa-city',
+        iconClass: 'fas fa-file-contract',
         order: 8,
         layout: eLayoutType.application,
       },

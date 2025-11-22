@@ -5,7 +5,7 @@ export interface AuditedAggregateRoot<TKey> extends CreationAuditedAggregateRoot
   lastModifierId?: string;
 }
 
-export interface AuditedEntity extends CreationAuditedEntity {
+export interface AuditedEntity<TKey> extends CreationAuditedEntity {
   lastModificationTime?: string;
   lastModifierId?: string;
 }

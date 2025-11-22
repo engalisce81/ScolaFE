@@ -1,0 +1,84 @@
+.form-section h3 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: #2c3e50;
+}
+
+.checkbox-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 8px 0;
+}
+
+.checkbox-item {
+  display: flex;
+  align-items: center;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  position: relative;
+  padding: 10px 12px;
+  width: 100%;
+  background: #fafafa;
+  border-radius: 10px;
+  border: 1px solid #eee;
+  transition: all 0.25s ease;
+}
+
+.checkbox-label:hover {
+  background: #f0f8ff;
+  border-color: #2fbf71;
+}
+
+.checkbox-label input {
+  display: none;
+}
+
+/* Checkbox visual box */
+.checkmark {
+  width: 22px;
+  height: 22px;
+  border: 2px solid #bbb;
+  border-radius: 6px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 13px;
+  transition: all 0.2s ease-in-out;
+  background: white;
+}
+
+.checkbox-label:hover .checkmark {
+  border-color: #2fbf71;
+}
+
+/* Hidden icons default */
+.check-icon,
+.uncheck-icon {
+  display: none;
+}
+
+/* When checked */
+.checkbox-label input:checked + .checkmark {
+  background: #2fbf71;
+  border-color: #2fbf71;
+  color: white;
+}
+
+.checkbox-label input:checked + .checkmark .check-icon {
+  display: block;
+  font-weight: bold;
+}
+
+/* Error styling */
+.error-message {
+  margin-top: 5px;
+  color: #d9534f;
+  font-size: 14px;
+}

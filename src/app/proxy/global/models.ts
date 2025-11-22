@@ -1,6 +1,12 @@
 import type { LookUpDTO } from '../look-up/models';
 import type { AccountVisibility } from '../acount-customs/models';
 
+export interface ResponseAPI<T> {
+  success: boolean;
+  data: T;
+  massege?: string;
+}
+
 export interface TokenDTO {
   userName?: string;
   token?: string;
@@ -67,10 +73,4 @@ export interface UserMobDTO {
   id?: string;
   name?: string;
   logoURL?: string;
-}
-
-export interface ResponseAPI<T> {
-  success: boolean;
-  data: T;
-  massege?: string;
 }

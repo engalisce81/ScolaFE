@@ -4,7 +4,7 @@ import type { AuditedAggregateRoot } from '../volo/abp/domain/entities/auditing/
 import type { AcademicDepartment } from '../academic-departments/models';
 import type { ClassTimetable } from '../calss-timetables/models';
 import type { Teacher } from '../teachers/models';
-import type { SchoolEducationSubject } from '../school-education-subjects/models';
+import type { SchoolEducationSubject } from '../schools/models';
 
 export interface CreateUpdateEducationSubjectDTO {
   name: string;
@@ -16,6 +16,8 @@ export interface CreateUpdateEducationSubjectDTO {
 
 export interface EducationSubjectDTO extends AuditedEntityDto<string> {
   name?: string;
+  nameAr?: string;
+  logoUrl?: string;
   description?: string;
   educationStages: LookUpDTO[];
   gradeLevels: LookUpDTO[];

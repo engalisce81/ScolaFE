@@ -37,11 +37,20 @@ export class MessagingAreaSupervisorService {
     { apiName: this.apiName,...config });
   
 
-  getSupervisorsBySkipCountAndMaxResultCountAndSchoolId = (skipCount: number, maxResultCount: number, schoolId: string, config?: Partial<Rest.Config>) =>
+  getMessagingAreaSupervisorMemberBySkipCountAndMaxResultCountAndSearchAndMessagingAreaId = (skipCount: number, maxResultCount: number, search: string, messagingAreaId: string, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, PagedResultDto<UserSupervisorDto>>({
+      method: 'GET',
+      url: `/api/app/messaging-area-supervisor/messaging-area-supervisor-member/${messagingAreaId}`,
+      params: { skipCount, maxResultCount, search },
+    },
+    { apiName: this.apiName,...config });
+  
+
+  getSupervisorsBySkipCountAndMaxResultCountAndSchoolIdAndSearchAndIsGeneral = (skipCount: number, maxResultCount: number, schoolId: string, search: string, isGeneral: boolean, config?: Partial<Rest.Config>) =>
     this.restService.request<any, PagedResultDto<UserSupervisorDto>>({
       method: 'GET',
       url: `/api/app/messaging-area-supervisor/supervisors/${schoolId}`,
-      params: { skipCount, maxResultCount },
+      params: { skipCount, maxResultCount, search, isGeneral },
     },
     { apiName: this.apiName,...config });
   

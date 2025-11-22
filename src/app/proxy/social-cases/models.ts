@@ -18,4 +18,7 @@ export interface SocialCaseDTO {
   hasSocialCase: boolean;
   caseType?: string;
   caseDescription?: string;
+  canSendMessage: boolean;
+  canViewImg: boolean;
+  canViewProfile: boolean;
 }

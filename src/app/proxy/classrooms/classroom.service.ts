@@ -4,7 +4,7 @@ import type { PagedAndSortedResultRequestDto, PagedResultDto } from '@abp/ng.cor
 import { Injectable } from '@angular/core';
 import type { ClassTimetableDTO } from '../calss-timetables/models';
 import type { ClassroomHomeDTO } from '../scola-mobiles/models';
-import type { CreateUpdateStudentClassroomDTO, StudentClassroomDTO } from '../student-classrooms/models';
+import type { CreateUpdateStudentClassroomDTO, CreateUpdateStudentDegreeDto, StudentClassroomDTO, StudentDegreeDto } from '../students/models';
 
 @Injectable({
   providedIn: 'root',
@@ -106,10 +106,11 @@ export class ClassroomService {
     { apiName: this.apiName,...config });
   
 
-  getRequest = (config?: Partial<Rest.Config>) =>
+  getRequestByClassroomIdAndSkipCountAndMaxResultCountAndSearch = (classroomId: string, skipCount: number, maxResultCount: number, search: string, config?: Partial<Rest.Config>) =>
     this.restService.request<any, PagedResultDto<RequestMobDTO>>({
       method: 'GET',
-      url: '/api/app/classroom/request',
+      url: `/api/app/classroom/request/${classroomId}`,
+      params: { skipCount, maxResultCount, search },
     },
     { apiName: this.apiName,...config });
   
@@ -122,6 +123,15 @@ export class ClassroomService {
     { apiName: this.apiName,...config });
   
 
+  getStudentDegre = (classroomId: string, userId: string, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, StudentDegreeDto>({
+      method: 'GET',
+      url: '/api/app/classroom/student-degre',
+      params: { classroomId, userId },
+    },
+    { apiName: this.apiName,...config });
+  
+
   getStudents = (config?: Partial<Rest.Config>) =>
     this.restService.request<any, PagedResultDto<StudentMobDTO>>({
       method: 'GET',
@@ -130,10 +140,11 @@ export class ClassroomService {
     { apiName: this.apiName,...config });
   
 
-  getStudentsInClassroomByClassroomId = (classroomId: string, config?: Partial<Rest.Config>) =>
+  getStudentsInClassroomByClassroomIdAndSkipCountAndMaxResultCountAndSearch = (classroomId: string, skipCount: number, maxResultCount: number, search: string, config?: Partial<Rest.Config>) =>
     this.restService.request<any, PagedResultDto<StudentMobDTO>>({
       method: 'GET',
       url: `/api/app/classroom/students-in-classroom/${classroomId}`,
+      params: { skipCount, maxResultCount, search },
     },
     { apiName: this.apiName,...config });
   
@@ -142,6 +153,15 @@ export class ClassroomService {
     this.restService.request<any, ClassroomDTO>({
       method: 'PUT',
       url: `/api/app/classroom/${id}`,
+      body: input,
+    },
+    { apiName: this.apiName,...config });
+  
+
+  updateDegreeStudent = (input: CreateUpdateStudentDegreeDto, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, void>({
+      method: 'PUT',
+      url: '/api/app/classroom/degree-student',
       body: input,
     },
     { apiName: this.apiName,...config });

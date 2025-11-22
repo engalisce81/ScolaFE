@@ -71,18 +71,20 @@ export class PrivateClassService {
     { apiName: this.apiName,...config });
   
 
-  getMySubscriberByPrivateclassId = (privateclassId: string, config?: Partial<Rest.Config>) =>
+  getMySubscriberByPrivateclassIdAndSkipCountAndMaxResultCountAndSearch = (privateclassId: string, skipCount: number, maxResultCount: number, search: string, config?: Partial<Rest.Config>) =>
     this.restService.request<any, PagedResultDto<SubscriberMobDTO>>({
       method: 'GET',
       url: `/api/app/private-class/my-subscriber/${privateclassId}`,
+      params: { skipCount, maxResultCount, search },
     },
     { apiName: this.apiName,...config });
   
 
-  getNeedsubscriberByPrivateclassId = (privateclassId: string, config?: Partial<Rest.Config>) =>
+  getNeedsubscriberByPrivateclassIdAndSkipCountAndMaxResultCountAndSearch = (privateclassId: string, skipCount: number, maxResultCount: number, search: string, config?: Partial<Rest.Config>) =>
     this.restService.request<any, PagedResultDto<SubscriberMobDTO>>({
       method: 'GET',
       url: `/api/app/private-class/needsubscriber/${privateclassId}`,
+      params: { skipCount, maxResultCount, search },
     },
     { apiName: this.apiName,...config });
   

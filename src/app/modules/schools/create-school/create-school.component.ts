@@ -17,7 +17,7 @@ import { CreateUpdateSchoolDTO, SchoolService } from '@proxy/schools';
   styleUrl: './create-school.component.scss'
 })
 export class CreateSchoolComponent   {
-  schoolForm: FormGroup;
+schoolForm: FormGroup;
   loading = false;
   logoFile: File | null = null;
   logoPreview: string | null = null;
@@ -33,29 +33,29 @@ export class CreateSchoolComponent   {
     private accountCustomService: AcountCustomService
   ) {
     this.schoolForm = this.fb.group({
-      name: ['', Validators.required],
-      nameAr: [''],
-      address: ['', Validators.required],
-      addressAr: [''],
-      contactEmail: ['', [Validators.email]],
-      contactPhone: [''],
-      logoUrl: [''],
+      name: ['', [Validators.required, Validators.minLength(2)]],
+      nameAr: ['', [Validators.required, Validators.minLength(2)]],
+      address: ['', [Validators.required, Validators.minLength(5)]],
+      addressAr: ['', [Validators.required, Validators.minLength(5)]],
+      contactEmail: ['', [Validators.required, Validators.email]],
+      contactPhone: ['', [Validators.required, Validators.pattern(/^[\+]?[0-9\s\-\(\)]{8,}$/)]],
+      logoUrl: [''], // Only field not required
       educationStageId: ['', Validators.required],
       educationRegionId: ['', Validators.required]
     });
+  }
 
+  ngOnInit(): void {
     this.loadLookups();
   }
 
   private loadLookups() {
-    this.accountCustomService.getEducationstages().subscribe( {
-      next:(next)=>{this.educationStages= next.items}
+    this.accountCustomService.getEducationstages().subscribe({
+      next: (next) => { this.educationStages = next.items }
     });
-    this.accountCustomService.getEducationregions().subscribe( {
-      next:(next)=>{this.educationRegions= next.items}
+    this.accountCustomService.getEducationregions().subscribe({
+      next: (next) => { this.educationRegions = next.items }
     });
-
-    
   }
 
   onFileSelected(event: any) {
@@ -73,16 +73,55 @@ export class CreateSchoolComponent   {
     this.logoFile = null;
     this.logoPreview = null;
     this.uploadDto.file = null as any;
+    this.schoolForm.patchValue({ logoUrl: '' });
+  }
+
+  // Helper method to check field validity
+  isFieldInvalid(fieldName: string): boolean {
+    const field = this.schoolForm.get(fieldName);
+    return !!(field && field.invalid && (field.touched || field.dirty));
+  }
+
+  // Helper method to get error message
+  getErrorMessage(fieldName: string): string {
+    const field = this.schoolForm.get(fieldName);
+    
+    if (field?.errors?.['required']) {
+      return 'This field is required';
+    }
+    
+    if (field?.errors?.['email']) {
+      return 'Please enter a valid email address';
+    }
+    
+    if (field?.errors?.['minlength']) {
+      return `Minimum length is ${field.errors['minlength'].requiredLength} characters`;
+    }
+    
+    if (field?.errors?.['pattern']) {
+      return 'Please enter a valid phone number';
+    }
+    
+    return '';
   }
 
   submit() {
-    if (this.schoolForm.invalid) return;
+    if (this.schoolForm.invalid) {
+      // Mark all fields as touched to show validation errors
+      Object.keys(this.schoolForm.controls).forEach(key => {
+        const control = this.schoolForm.get(key);
+        control?.markAsTouched();
+      });
+      return;
+    }
+
     const dto: CreateUpdateSchoolDTO = this.schoolForm.value;
     this.loading = true;
+    
     if (this.logoFile) {
       this.uploadService.uploadImageByInput(this.uploadDto).subscribe({
         next: (next) => {
-          dto.logoUrl = next.Url;
+          dto.logoUrl = next.data;
           this.createSchool(dto);
         },
         error: (err) => {
@@ -94,6 +133,7 @@ export class CreateSchoolComponent   {
       this.createSchool(dto);
     }
   }
+
   private createSchool(dto: CreateUpdateSchoolDTO) {
     this.schoolService.create(dto).subscribe({
       next: () => {

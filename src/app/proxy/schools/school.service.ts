@@ -108,25 +108,27 @@ export class SchoolService {
     { apiName: this.apiName,...config });
   
 
-  readExcel = (file: File, config?: Partial<Rest.Config>) => {
+ readExcel = (file: File, config?: Partial<Rest.Config>) => {
   const formData = new FormData();
-  formData.append('file', file);
-  formData.append('fileName', file.name); // 👈 إضافة اسم الملف
+  formData.append('file', file); // اسم الحقل مهم يتطابق مع السيرفر
 
-  return this.restService.request<any, void>(
-    {
-      method: 'POST',
-      url: '/api/app/school/read-excel',
-      body: formData,
-    },
-    { apiName: this.apiName, ...config }
-  );
+  return this.restService.request<any, void>({
+    method: 'POST',
+    url: '/api/app/school/read-excel',
+    body: formData,
+  }, 
+  { 
+    apiName: this.apiName,
+    ...config 
+  });
 };
 
-  removeUserFromSchool = (schoolId: string, config?: Partial<Rest.Config>) =>
+
+  removeUserFromSchool = (schoolId: string, userId: string, config?: Partial<Rest.Config>) =>
     this.restService.request<any, void>({
       method: 'DELETE',
-      url: `/api/app/school/user-from-school/${schoolId}`,
+      url: '/api/app/school/user-from-school',
+      params: { schoolId, userId },
     },
     { apiName: this.apiName,...config });
   

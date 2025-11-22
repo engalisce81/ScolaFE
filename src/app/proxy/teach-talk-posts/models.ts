@@ -17,9 +17,13 @@ export interface MyProfialTeachTalkPostDTO {
   roleName?: string;
   schoolName?: string;
   alreadyFollower: boolean;
-  isSupervisor: boolean;
   teachTalksLogoURL: LookUpPublicationDTO[];
   totalCount: number;
+  canSendMessage: boolean;
+  canViewImg: boolean;
+  canViewProfile: boolean;
+  isGeneralSupervisor: boolean;
+  isRegularSuperVisor: boolean;
 }
 
 export interface MyTeachTalkPostPagedResultScreenDTO {
@@ -61,4 +65,7 @@ export interface TeachTalkPostScreanDTO extends EntityDto<string> {
   roleName?: string;
   alreadyLike: boolean;
   likeCount: number;
+  canSendMessage: boolean;
+  canViewImg: boolean;
+  canViewProfile: boolean;
 }

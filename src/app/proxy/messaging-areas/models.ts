@@ -33,6 +33,7 @@ export interface MessagingAreaListDto {
 export interface MessagingAreaSuperVisorDto {
   mesaginAreaName?: string;
   logoUrl?: string;
+  totalCount: number;
   users: UserSelectDto[];
 }
 
@@ -50,6 +51,7 @@ export interface UserSupervisorDto {
   userName?: string;
   roleName?: string;
   logoUrl?: string;
+  isGeneralSupervisor: boolean;
 }
 
 export interface MessagingArea extends AuditedAggregateRoot<string> {

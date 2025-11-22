@@ -17,25 +17,50 @@
         <div class="form-row">
           <div class="form-group">
             <label>Subject Name (English) *</label>
-            <input formControlName="name" class="form-control" placeholder="Enter subject name in English" />
-            @if (subjectForm.get('name')?.invalid && subjectForm.get('name')?.touched) {
-              <div class="error-message">Subject name in English is required</div>
+            <input 
+              formControlName="name" 
+              class="form-control" 
+              placeholder="Enter subject name in English"
+              [class.is-invalid]="isFieldInvalid('name')"
+            />
+            @if (isFieldInvalid('name')) {
+              <div class="error-message">
+                {{ getErrorMessage('name') }}
+              </div>
             }
           </div>
 
           <div class="form-group">
-            <label>Subject Name (Arabic)</label>
-            <input formControlName="nameAr" class="form-control" placeholder="Enter subject name in Arabic" />
+            <label>Subject Name (Arabic) *</label>
+            <input 
+              formControlName="nameAr" 
+              class="form-control" 
+              placeholder="Enter subject name in Arabic"
+              [class.is-invalid]="isFieldInvalid('nameAr')"
+            />
+            @if (isFieldInvalid('nameAr')) {
+              <div class="error-message">
+                {{ getErrorMessage('nameAr') }}
+              </div>
+            }
           </div>
         </div>
 
         <!-- 🟢 رفع الصورة -->
         <div class="form-row">
           <div class="form-group">
-            <label>Logo Image</label>
-            <input type="file" (change)="onFileSelected($event)" class="form-control" accept="image/*" />
+            <label>Logo Image *</label>
+            <input 
+              type="file" 
+              (change)="onFileSelected($event)" 
+              class="form-control" 
+              accept="image/*"
+              [class.is-invalid]="isFieldInvalid('logoUrl')"
+            />
             @if (uploading) {
-              <div class="text-info mt-1">Uploading...</div>
+              <div class="text-info mt-1">
+                <div class="spinner-small"></div> Uploading...
+              </div>
             }
             @if (subjectForm.get('logoUrl')?.value) {
               <div class="image-preview">
@@ -43,6 +68,14 @@
                 <button type="button" class="btn-remove-image" (click)="removeImage()">×</button>
               </div>
             }
+            @if (isFieldInvalid('logoUrl')) {
+              <div class="error-message">
+                {{ getErrorMessage('logoUrl') }}
+              </div>
+            }
+            <div class="form-hint">
+              Supported formats: JPEG, PNG, GIF, WEBP | Max size: 5MB
+            </div>
           </div>
         </div>
       </div>
@@ -54,11 +87,15 @@
         <div class="form-row">
           <div class="form-group">
             <label>Education Stages *</label>
-            <div class="checkbox-list" formArrayName="educationStageIds">
+            <div 
+              class="checkbox-list" 
+              formArrayName="educationStageIds"
+              [class.is-invalid]="isFieldInvalid('educationStageIds')"
+            >
               @for(stage of educationStages; track stage.id; let i = $index) {
                 <div class="checkbox-item">
                   <label class="checkbox-label">
-                    <input type="checkbox" [formControlName]="i" [value]="stage.id" />
+                    <input type="checkbox" [formControlName]="i" />
                     <span class="checkmark">
                       <span class="check-icon">✓</span>
                       <span class="uncheck-icon">✗</span>
@@ -68,18 +105,22 @@
                 </div>
               }
             </div>
-            @if (subjectForm.get('educationStageIds')?.invalid && subjectForm.get('educationStageIds')?.touched) {
+            @if (isFieldInvalid('educationStageIds')) {
               <div class="error-message">Please select at least one education stage</div>
             }
           </div>
 
           <div class="form-group">
             <label>Grade Levels *</label>
-            <div class="checkbox-list" formArrayName="gradeLevelIds">
+            <div 
+              class="checkbox-list" 
+              formArrayName="gradeLevelIds"
+              [class.is-invalid]="isFieldInvalid('gradeLevelIds')"
+            >
               @for(grade of gradeLevels; track grade.id; let i = $index) {
                 <div class="checkbox-item">
                   <label class="checkbox-label">
-                    <input type="checkbox" [formControlName]="i" [value]="grade.id" />
+                    <input type="checkbox" [formControlName]="i" />
                     <span class="checkmark">
                       <span class="check-icon">✓</span>
                       <span class="uncheck-icon">✗</span>
@@ -89,7 +130,7 @@
                 </div>
               }
             </div>
-            @if (subjectForm.get('gradeLevelIds')?.invalid && subjectForm.get('gradeLevelIds')?.touched) {
+            @if (isFieldInvalid('gradeLevelIds')) {
               <div class="error-message">Please select at least one grade level</div>
             }
           </div>
@@ -97,11 +138,13 @@
       </div>
 
       <div class="form-actions">
-        <button type="button" routerLink="/educationsubjects" class="btn btn-secondary" [disabled]="saving">Cancel</button>
+        <button type="button" routerLink="/educationsubjects" class="btn btn-secondary" [disabled]="saving">
+          Cancel
+        </button>
 
-        <button type="submit" class="btn btn-primary" [disabled]="subjectForm.invalid || saving">
+        <button type="submit" class="btn btn-primary" [disabled]="saving">
           @if (saving) {
-            <span class="spinner"></span> Updating...
+            <span class="spinner-small"></span> Updating...
           } @else {
             Update Education Subject
           }

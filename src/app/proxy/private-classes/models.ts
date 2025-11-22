@@ -42,6 +42,11 @@ export interface PrivateclassMobDTO {
   name?: string;
   logoURL?: string;
   logoURLSubscribers: string[];
+  isRequestJoin: boolean;
+  requestJoinCount: number;
+  messagingAreaId?: string;
+  messagingAreaName?: string;
+  isNotActive: boolean;
 }
 
 export interface SubscriberMobDTO {
@@ -49,9 +54,15 @@ export interface SubscriberMobDTO {
   privateClassId?: string;
   gradeLevelId?: string;
   educatinoStageId?: string;
+  schoolId?: string;
+  schoolName?: string;
   privateclassName?: string;
   userName?: string;
   classroomName?: string;
   gradeLevelName?: string;
   educatinoStageName?: string;
+  canSendMessage: boolean;
+  canViewImg: boolean;
+  canViewProfile: boolean;
+  logoUrl?: string;
 }

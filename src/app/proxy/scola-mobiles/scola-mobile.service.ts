@@ -37,11 +37,11 @@ export class ScolaMobileService {
     { apiName: this.apiName,...config });
   
 
-  getMyschooladministrativestaffByIdAndSkipCountAndMaxCount = (id: string, skipCount: number, maxCount: number, config?: Partial<Rest.Config>) =>
+  getMyschooladministrativestaffByIdAndSkipCountAndMaxCountAndSearch = (id: string, skipCount: number, maxCount: number, search: string, config?: Partial<Rest.Config>) =>
     this.restService.request<any, MySchoolAdministrativeStaffDTO>({
       method: 'GET',
       url: `/api/app/scola-mobile/${id}/myschooladministrativestaff`,
-      params: { skipCount, maxCount },
+      params: { skipCount, maxCount, search },
     },
     { apiName: this.apiName,...config });
   
@@ -55,20 +55,20 @@ export class ScolaMobileService {
     { apiName: this.apiName,...config });
   
 
-  getMyschooleducationstagegradeleveltableBySchoolIdAndEducationStageIdAndGradeLevelId = (schoolId: string, educationStageId: string, gradeLevelId: string, config?: Partial<Rest.Config>) =>
+  getMyschooleducationstagegradeleveltableBySchoolIdAndEducationStageIdAndGradeLevelIdAndSearch = (schoolId: string, educationStageId: string, gradeLevelId: string, search: string, config?: Partial<Rest.Config>) =>
     this.restService.request<any, MySchoolClassTimeTableEducationSubjectGeadeLevelDTO>({
       method: 'GET',
       url: '/api/app/scola-mobile/myschooleducationstagegradeleveltable',
-      params: { schoolId, educationStageId, gradeLevelId },
+      params: { schoolId, educationStageId, gradeLevelId, search },
     },
     { apiName: this.apiName,...config });
   
 
-  getMyschoolteachingsttafByIdAndSkipCountAndMaxCount = (id: string, skipCount: number, maxCount: number, config?: Partial<Rest.Config>) =>
+  getMyschoolteachingsttafBySchoolIdAndDepartmentIdAndSkipCountAndMaxCountAndSearch = (schoolId: string, departmentId: string, skipCount: number, maxCount: number, search: string, config?: Partial<Rest.Config>) =>
     this.restService.request<any, TeachingSttafMySchoolDTO>({
       method: 'GET',
-      url: `/api/app/scola-mobile/${id}/myschoolteachingsttaf`,
-      params: { skipCount, maxCount },
+      url: '/api/app/scola-mobile/myschoolteachingsttaf',
+      params: { schoolId, departmentId, skipCount, maxCount, search },
     },
     { apiName: this.apiName,...config });
   

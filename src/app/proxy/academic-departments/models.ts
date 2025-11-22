@@ -1,32 +1,37 @@
-import type { AuditedEntityDto, EntityDto } from '@abp/ng.core';
+import type { AuditedEntityDto } from '@abp/ng.core';
 import type { AuditedAggregateRoot } from '../volo/abp/domain/entities/auditing/models';
-import type { SchoolDepartment } from '../school-departments/models';
+import type { SchoolDepartment } from '../schools/models';
 import type { Teacher } from '../teachers/models';
 import type { EducationSubject } from '../education-subjects/models';
-import type { DepartmentEducationalSupervisor } from '../department-educational-supervisors/models';
+import type { IdentityUser } from '../volo/abp/identity/models';
 
 export interface AcademicDepartmentDTO extends AuditedEntityDto<string> {
   name?: string;
   tenantId?: string;
 }
 
-export interface AcademicDepartmentHeadDTO extends EntityDto<string> {
-  tenantId?: string;
+export interface AcademicDepartmentSupervisorDto {
+  userId?: string;
+  userName?: string;
   academicDepartmentId?: string;
+  academicDepartmentName?: string;
   schoolId?: string;
-  headId?: string;
-  approvalStatus: boolean;
+  schoolName?: string;
+  isAccept: boolean;
+  canSendMessage: boolean;
+  canViewImg: boolean;
+  canViewProfile: boolean;
 }
 
 export interface CreateUpdateAcademicDepartmentDTO {
   name: string;
 }
 
-export interface CreateUpdateAcademicDepartmentHeadDTO {
-  academicDepartmentId: string;
-  schoolId: string;
-  headId: string;
-  approvalStatus: boolean;
+export interface CreateUpdateAcademicDepartmentSupervisorDto {
+  userId?: string;
+  academicDepartmentId?: string;
+  schoolId?: string;
+  isAccept: boolean;
 }
 
 export interface DepartmentHomeDTO {
@@ -48,7 +53,11 @@ export interface DepartmentInfoDTO {
   departmentName?: string;
   isGenralSupervisor: boolean;
   isRegulerSupervisor: boolean;
+  isSupervisor: boolean;
   mesaginAreaId?: string;
+  canSendMessage: boolean;
+  canViewImg: boolean;
+  canViewProfile: boolean;
 }
 
 export interface AcademicDepartment extends AuditedAggregateRoot<string> {
@@ -58,4 +67,13 @@ export interface AcademicDepartment extends AuditedAggregateRoot<string> {
   teachers: Teacher[];
   educationSubjects: EducationSubject[];
   educationalSupervisors: DepartmentEducationalSupervisor[];
+}
+
+export interface DepartmentEducationalSupervisor extends AuditedAggregateRoot<string> {
+  schoolId?: string;
+  departmentId?: string;
+  educationalSupervisorId?: string;
+  department: AcademicDepartment;
+  educationalSupervisor: IdentityUser;
+  isAccept: boolean;
 }

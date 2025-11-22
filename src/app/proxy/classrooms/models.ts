@@ -30,6 +30,8 @@ export interface ClassroomMobDTO {
   studyRoomId?: string;
   studyRoomName?: string;
   logoURLSubscriber: string[];
+  isRequestJoin: boolean;
+  requestJoinCount: number;
 }
 
 export interface CreateUpdateClassroomDTO {
@@ -37,6 +39,7 @@ export interface CreateUpdateClassroomDTO {
   logoURL?: string;
   educationStageId: string;
   studyRoomId: string;
+  gradelevelId?: string;
 }
 
 export interface PublicationMobDTO extends AuditedEntityDto<string> {
@@ -57,6 +60,10 @@ export interface RequestMobDTO {
   isSpecialCase: boolean;
   caseDescrition?: string;
   isTeacherCanShowCase: boolean;
+  canSendMessage: boolean;
+  canViewImg: boolean;
+  canViewProfile: boolean;
+  logoUrl?: string;
 }
 
 export interface StudentMobDTO {
@@ -71,6 +78,10 @@ export interface StudentMobDTO {
   isSpecialCase: boolean;
   caseDescription?: string;
   isTeacherCanShowCase: boolean;
+  canSendMessage: boolean;
+  canViewImg: boolean;
+  canViewProfile: boolean;
+  logoUrl?: string;
 }
 
 export interface Classroom extends AuditedAggregateRoot<string> {

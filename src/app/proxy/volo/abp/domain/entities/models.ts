@@ -1,10 +1,10 @@
 
-export interface AggregateRoot<TKey> extends BasicAggregateRoot {
+export interface AggregateRoot<TKey> extends BasicAggregateRoot<TKey> {
   extraProperties: Record<string, object>;
   concurrencyStamp?: string;
 }
 
-export interface BasicAggregateRoot extends Entity {
+export interface BasicAggregateRoot<TKey> extends Entity {
 }
 
 export interface Entity {

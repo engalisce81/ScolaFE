@@ -19,25 +19,32 @@
             type="text"
             formControlName="name"
             class="form-control"
-            [class.is-invalid]="schoolForm.get('name')?.invalid && schoolForm.get('name')?.touched"
+            [class.is-invalid]="isFieldInvalid('name')"
             placeholder="Enter school name in English">
 
-          @if (schoolForm.get('name')?.invalid && schoolForm.get('name')?.touched) {
+          @if (isFieldInvalid('name')) {
             <div class="error-message">
-              School name in English is required
+              {{ getErrorMessage('name') }}
             </div>
           }
         </div>
 
         <!-- School Name (Arabic) -->
         <div class="form-group">
-          <label for="nameAr">School Name (Arabic)</label>
+          <label for="nameAr">School Name (Arabic) *</label>
           <input
             id="nameAr"
             type="text"
             formControlName="nameAr"
             class="form-control"
+            [class.is-invalid]="isFieldInvalid('nameAr')"
             placeholder="Enter school name in Arabic">
+
+          @if (isFieldInvalid('nameAr')) {
+            <div class="error-message">
+              {{ getErrorMessage('nameAr') }}
+            </div>
+          }
         </div>
       </div>
     </div>
@@ -49,31 +56,38 @@
       <div class="form-row">
         <!-- Contact Email -->
         <div class="form-group">
-          <label for="contactEmail">Contact Email</label>
+          <label for="contactEmail">Contact Email *</label>
           <input
             id="contactEmail"
             type="email"
             formControlName="contactEmail"
             class="form-control"
-            [class.is-invalid]="schoolForm.get('contactEmail')?.invalid && schoolForm.get('contactEmail')?.touched"
+            [class.is-invalid]="isFieldInvalid('contactEmail')"
             placeholder="contact@school.com">
 
-          @if (schoolForm.get('contactEmail')?.invalid && schoolForm.get('contactEmail')?.touched) {
+          @if (isFieldInvalid('contactEmail')) {
             <div class="error-message">
-              Please enter a valid email address
+              {{ getErrorMessage('contactEmail') }}
             </div>
           }
         </div>
 
         <!-- Contact Phone -->
         <div class="form-group">
-          <label for="contactPhone">Contact Phone</label>
+          <label for="contactPhone">Contact Phone *</label>
           <input
             id="contactPhone"
             type="tel"
             formControlName="contactPhone"
             class="form-control"
+            [class.is-invalid]="isFieldInvalid('contactPhone')"
             placeholder="+1234567890">
+
+          @if (isFieldInvalid('contactPhone')) {
+            <div class="error-message">
+              {{ getErrorMessage('contactPhone') }}
+            </div>
+          }
         </div>
       </div>
     </div>
@@ -90,26 +104,33 @@
             id="address"
             formControlName="address"
             class="form-control"
-            [class.is-invalid]="schoolForm.get('address')?.invalid && schoolForm.get('address')?.touched"
+            [class.is-invalid]="isFieldInvalid('address')"
             placeholder="Enter school address in English"
             rows="3"></textarea>
 
-          @if (schoolForm.get('address')?.invalid && schoolForm.get('address')?.touched) {
+          @if (isFieldInvalid('address')) {
             <div class="error-message">
-              Address in English is required
+              {{ getErrorMessage('address') }}
             </div>
           }
         </div>
 
         <!-- Address (Arabic) -->
         <div class="form-group">
-          <label for="addressAr">Address (Arabic)</label>
+          <label for="addressAr">Address (Arabic) *</label>
           <textarea
             id="addressAr"
             formControlName="addressAr"
             class="form-control"
+            [class.is-invalid]="isFieldInvalid('addressAr')"
             placeholder="Enter school address in Arabic"
             rows="3"></textarea>
+
+          @if (isFieldInvalid('addressAr')) {
+            <div class="error-message">
+              {{ getErrorMessage('addressAr') }}
+            </div>
+          }
         </div>
       </div>
     </div>
@@ -126,7 +147,7 @@
             id="educationStageId"
             formControlName="educationStageId"
             class="form-control"
-            [class.is-invalid]="schoolForm.get('educationStageId')?.invalid && schoolForm.get('educationStageId')?.touched">
+            [class.is-invalid]="isFieldInvalid('educationStageId')">
             <option value="">-- Select Education Stage --</option>
             @for (stage of educationStages; track stage.id) {
               <option [value]="stage.id">
@@ -135,9 +156,9 @@
             }
           </select>
 
-          @if (schoolForm.get('educationStageId')?.invalid && schoolForm.get('educationStageId')?.touched) {
+          @if (isFieldInvalid('educationStageId')) {
             <div class="error-message">
-              Education Stage is required
+              {{ getErrorMessage('educationStageId') }}
             </div>
           }
         </div>
@@ -149,7 +170,7 @@
             id="educationRegionId"
             formControlName="educationRegionId"
             class="form-control"
-            [class.is-invalid]="schoolForm.get('educationRegionId')?.invalid && schoolForm.get('educationRegionId')?.touched">
+            [class.is-invalid]="isFieldInvalid('educationRegionId')">
             <option value="">-- Select Education Region --</option>
             @for (region of educationRegions; track region.id) {
               <option [value]="region.id">
@@ -158,9 +179,9 @@
             }
           </select>
 
-          @if (schoolForm.get('educationRegionId')?.invalid && schoolForm.get('educationRegionId')?.touched) {
+          @if (isFieldInvalid('educationRegionId')) {
             <div class="error-message">
-              Education Region is required
+              {{ getErrorMessage('educationRegionId') }}
             </div>
           }
         </div>
@@ -172,13 +193,13 @@
       <h3>School Logo</h3>
 
       <div class="form-group">
-        <label>Upload School Logo</label>
+        <label>Upload School Logo (Optional)</label>
         <div class="file-upload-section">
           <!-- Logo Preview -->
           @if (logoPreview) {
-            <div class="logo-preview">
-              <img [src]="logoPreview" alt="School logo preview" class="logo-preview-image">
-              <button type="button" class="btn-remove-logo" (click)="removeLogo()">×</button>
+            <div class="image-preview">
+              <img [src]="logoPreview" alt="School logo preview" class="image-preview-image">
+              <button type="button" class="btn-remove-image" (click)="removeLogo()">×</button>
             </div>
           }
 

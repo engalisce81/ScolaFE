@@ -1,20 +1,79 @@
 <div class="editor-container">
-  <h2 class="editor-title">📝 الشروط والأحكام</h2>
-
-  <quill-editor
-    [(ngModel)]="htmlContent"
-    [modules]="modules"
-    placeholder="اكتب هنا الشروط والأحكام..."
-    class="quill-box"
-  ></quill-editor>
-
-  <div class="actions">
-    <button class="save-btn" (click)="saveToServer()" [disabled]="isSaving">
-      {{ isSaving ? 'جارٍ الحفظ...' : '💾 حفظ في السيرفر' }}
+  <div class="header">
+    <h2 class="editor-title">📝 Manage Terms & Conditions</h2>
+    <button routerLink="/conditionterms" class="btn-back">
+      ← Back to List
     </button>
   </div>
 
-  @if (message) {
-    <p class="message">{{ message }}</p>
-  }
+  <div class="editor-card">
+    <!-- Text Editor -->
+    <div class="editor-section">
+      <h3>Content</h3>
+      <div class="quill-wrapper">
+        <quill-editor
+          [(ngModel)]="htmlContent"
+          [modules]="modules"
+          [styles]="editorStyles"
+          placeholder="Start writing terms and conditions here..."
+          class="quill-editor-custom"
+          (onContentChanged)="onContentChange()"
+        ></quill-editor>
+      </div>
+      
+      <!-- Word Counter -->
+      <div class="editor-stats">
+        <span class="word-count">Words: {{wordCount}}</span>
+        <span class="char-count">Characters: {{charCount}}</span>
+      </div>
+    </div>
+
+    <!-- Quick Preview -->
+    @if (htmlContent) {
+      <div class="preview-section">
+        <h3>Preview</h3>
+        <div class="preview-content" [innerHTML]="htmlContent"></div>
+      </div>
+    }
+
+    <!-- Action Buttons -->
+    <div class="actions">
+      <button 
+        class="btn btn-secondary" 
+        (click)="clearEditor()" 
+        [disabled]="!htmlContent || isSaving">
+        🗑️ Clear Content
+      </button>
+      
+      <button 
+        class="btn btn-primary" 
+        (click)="saveToServer()" 
+        [disabled]="!htmlContent || isSaving">
+        @if (isSaving) {
+          <span class="spinner"></span> Saving...
+        } @else {
+          💾 Save Terms & Conditions
+        }
+      </button>
+    </div>
+
+    <!-- Alert Messages -->
+    @if (message) {
+      <div class="alert" [class.success]="messageType === 'success'" [class.error]="messageType === 'error'">
+        {{ message }}
+      </div>
+    }
+  </div>
+
+  <!-- User Tips -->
+  <div class="tips-card">
+    <h4>💡 Writing Tips:</h4>
+    <ul>
+      <li>Use headings to organize content</li>
+      <li>Structure points with numbered lists</li>
+      <li>Make terms clear and direct</li>
+      <li>Ensure proper grammar and spelling</li>
+      <li>Keep paragraphs short and readable</li>
+    </ul>
+  </div>
 </div>

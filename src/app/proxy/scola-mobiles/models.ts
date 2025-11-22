@@ -23,6 +23,8 @@ export interface ClassroomHomeDTO {
   alreadyRequest: boolean;
   studyRoomId?: string;
   studyRoomName?: string;
+  isRequestJoin: boolean;
+  requestJoinCount: number;
 }
 
 export interface DepartmentHomeDTO {
@@ -78,6 +80,7 @@ export interface HomeDTO {
 }
 
 export interface MySchoolAdministrativeStaffDTO {
+  totalCount: number;
   sttafs: SttafMySchoolDTO[];
 }
 
@@ -105,6 +108,11 @@ export interface PrivateclassesHomeDTO {
   logoURl?: string;
   alreadyJoin: boolean;
   alreadyRequest: boolean;
+  isRequestJoin: boolean;
+  requestJoinCount: number;
+  messagingAreaId?: string;
+  messagingAreaName?: string;
+  isNotActive: boolean;
 }
 
 export interface SchoolHomeDTO {
@@ -112,6 +120,7 @@ export interface SchoolHomeDTO {
   name?: string;
   logoURL?: string;
   alreadyJoin: boolean;
+  alreadyRequest: boolean;
   departmentId?: string;
   messagingAreaId?: string;
   messigingAreaIsNoTActive: boolean;
@@ -130,6 +139,11 @@ export interface SttafMySchoolDTO {
   roleName?: string;
   departmentName?: string;
   logoUrl?: string;
+  isGeneralSupervisor: boolean;
+  isRegulrSupervisor: boolean;
+  canSendMessage: boolean;
+  canViewImg: boolean;
+  canViewProfile: boolean;
 }
 
 export interface StudentInfoDTO {
@@ -153,6 +167,7 @@ export interface TeachTalkHomeDTO {
 }
 
 export interface TeachingSttafMySchoolDTO {
+  totalCount: number;
   sttafs: SttafMySchoolDTO[];
 }
 

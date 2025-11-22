@@ -13,6 +13,7 @@ export interface ClassTimetableDTO extends AuditedEntityDto<string> {
 }
 
 export interface ColumnDTO {
+  userId?: string;
   rowName?: string;
   rowValues: string[];
 }

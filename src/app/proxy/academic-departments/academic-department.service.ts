@@ -1,4 +1,4 @@
-import type { AcademicDepartmentDTO, CreateUpdateAcademicDepartmentDTO, DepartmentHomeDTO, DepartmentInfoDTO } from './models';
+import type { AcademicDepartmentDTO, AcademicDepartmentSupervisorDto, CreateUpdateAcademicDepartmentDTO, CreateUpdateAcademicDepartmentSupervisorDto, DepartmentHomeDTO, DepartmentInfoDTO } from './models';
 import { RestService, Rest } from '@abp/ng.core';
 import type { PagedAndSortedResultRequestDto, PagedResultDto } from '@abp/ng.core';
 import { Injectable } from '@angular/core';
@@ -55,11 +55,11 @@ export class AcademicDepartmentService {
     { apiName: this.apiName,...config });
   
 
-  getDepartmentsWithSchoolBySkipCountAndMaxResultCountAndMaxLogoUrlCountAndSchoolId = (skipCount: number, maxResultCount: number, maxLogoUrlCount: number, schoolId: string, config?: Partial<Rest.Config>) =>
+  getDepartmentsWithSchoolBySkipCountAndMaxResultCountAndMaxLogoUrlCountAndSchoolIdAndSearch = (skipCount: number, maxResultCount: number, maxLogoUrlCount: number, schoolId: string, search: string, config?: Partial<Rest.Config>) =>
     this.restService.request<any, PagedResultDto<DepartmentHomeDTO>>({
       method: 'GET',
       url: `/api/app/academic-department/departments-with-school/${schoolId}`,
-      params: { skipCount, maxResultCount, maxLogoUrlCount },
+      params: { skipCount, maxResultCount, maxLogoUrlCount, search },
     },
     { apiName: this.apiName,...config });
   
@@ -87,6 +87,15 @@ export class AcademicDepartmentService {
       method: 'GET',
       url: '/api/app/academic-department',
       params: { sorting: input.sorting, skipCount: input.skipCount, maxResultCount: input.maxResultCount },
+    },
+    { apiName: this.apiName,...config });
+  
+
+  getListRequestSupervisor = (skipCount: number, maxResultCount: number, search: string, schoolId: string, departmentId: string, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, PagedResultDto<AcademicDepartmentSupervisorDto>>({
+      method: 'GET',
+      url: '/api/app/academic-department/request-supervisor',
+      params: { skipCount, maxResultCount, search, schoolId, departmentId },
     },
     { apiName: this.apiName,...config });
   
@@ -136,6 +145,15 @@ export class AcademicDepartmentService {
     this.restService.request<any, AcademicDepartmentDTO>({
       method: 'PUT',
       url: `/api/app/academic-department/${id}`,
+      body: input,
+    },
+    { apiName: this.apiName,...config });
+  
+
+  updateRequestSupervisor = (input: CreateUpdateAcademicDepartmentSupervisorDto, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, void>({
+      method: 'PUT',
+      url: '/api/app/academic-department/request-supervisor',
       body: input,
     },
     { apiName: this.apiName,...config });

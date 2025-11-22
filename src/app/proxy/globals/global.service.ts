@@ -1,7 +1,7 @@
-import type { TokenDTO, TokenResponseDTO, UserDataDTO, UserMobDTO } from './models';
 import { RestService, Rest } from '@abp/ng.core';
 import type { PagedResultDto } from '@abp/ng.core';
 import { Injectable } from '@angular/core';
+import type { TokenDTO, TokenResponseDTO, UserDataDTO, UserMobDTO } from '../global/models';
 import type { LookUpDTO } from '../look-up/models';
 
 @Injectable({

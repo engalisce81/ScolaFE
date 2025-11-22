@@ -37,4 +37,6 @@ export interface MessageDTO {
   sentAt?: string;
   isRead: boolean;
   readAt?: string;
+  accountTypeKeySender: number;
+  accountTypeKeyReceiver: number;
 }

@@ -30,14 +30,6 @@ export interface RegisterDTO extends RegisterDto {
   educationStageIds: string[];
 }
 
-export interface Requst {
-  userId?: string;
-  schoolId?: string;
-  recipientId?: string;
-  classRoomId?: string;
-  isAccept: boolean;
-}
-
 export interface ResetPaswordDTO {
   email?: string;
   code?: string;

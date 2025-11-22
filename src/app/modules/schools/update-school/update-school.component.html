@@ -81,9 +81,9 @@
       <h3>School Logo</h3>
       <div class="form-group">
         @if (logoPreview) {
-          <div class="logo-preview">
-            <img [src]="logoPreview" class="logo-preview-image" />
-            <button type="button" class="btn-remove-logo" (click)="removeLogo()">×</button>
+          <div class="image-preview">
+            <img [src]="logoPreview" class="image-preview-image" />
+            <button type="button" class="btn-remove-image" (click)="removeLogo()">×</button>
           </div>
         }
         <input type="file" (change)="onFileSelected($event)" accept="image/*" />
