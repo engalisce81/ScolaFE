@@ -1,0 +1,2 @@
+yarn build --configuration dev --output-path=D:\sw-p\Scola-App\dotnetAbp\ISG.Scola\publish\FE
+yarn build --configuration test --output-path=D:\sw-p\Scola-App\dotnetAbp\ISG.Scola\publish\FE-TEST

@@ -207,7 +207,7 @@ export class ListMemberComponent {
       this.scolaMobileService
         .getMyschoolteachingsttafBySchoolIdAndDepartmentIdAndSkipCountAndMaxCountAndSearch(
           this.schoolId,
-          this.schoolId,
+          null,
           skipCount,
           this.pageSize,
           ""

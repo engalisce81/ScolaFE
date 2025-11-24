@@ -6,8 +6,11 @@ import type { UploadDTO } from '../file-upload/models';
   providedIn: 'root',
 })
 export class FileUploadService {
-   apiName = 'Default';
-     uploadImageByInput = (input: UploadDTO, config?: Partial<any>) => {
+  apiName = 'Default';
+
+  constructor(private restService: RestService) {}
+
+  uploadImageByInput = (input: UploadDTO, config?: Partial<any>) => {
     const formData = new FormData();
     formData.append('file', input.file); // 👈 الملف فقط في body
 
@@ -24,7 +27,4 @@ export class FileUploadService {
       { apiName: this.apiName, ...config }
     );
   };
-
-
-  constructor(private restService: RestService) {}
 }

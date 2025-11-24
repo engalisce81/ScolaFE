@@ -28,6 +28,7 @@ export interface RegisterDTO extends RegisterDto {
   educationRegionId?: string;
   studyRoomId?: string;
   educationStageIds: string[];
+  lang?: string;
 }
 
 export interface ResetPaswordDTO {

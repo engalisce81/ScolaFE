@@ -20,10 +20,7 @@ export interface CreationAuditedEntity extends Entity {
   creatorId?: string;
 }
 
-export interface CreationAuditedEntity extends Entity {
-  creationTime?: string;
-  creatorId?: string;
-}
+
 
 export interface FullAuditedAggregateRoot<TKey> extends AuditedAggregateRoot<TKey> {
   isDeleted: boolean;

@@ -47,4 +47,7 @@ export interface VisitationDTO extends AuditedEntityDto<string> {
   logoURL?: string;
   logoUserURL?: string;
   logoUrlCreator?: string;
+  canSendMessage: boolean;
+  canViewImg: boolean;
+  canViewProfile: boolean;
 }

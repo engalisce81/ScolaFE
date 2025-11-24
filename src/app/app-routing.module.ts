@@ -62,6 +62,10 @@ const routes: Routes = [
     path: 'conditionterms',
     loadChildren: () =>  import('./modules/conditionterms/conditionterms.module').then(m => m.ConditiontermsModule),
   },
+  {
+    path: 'mobileversions',
+    loadChildren: () =>  import('./modules/mobile-update/mobile-update.module').then(m => m.MobileUpdateModule),
+  },
   
   {
     path: 'accountc',

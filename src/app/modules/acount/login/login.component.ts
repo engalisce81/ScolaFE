@@ -1,16 +1,16 @@
 import { AuthService } from '@abp/ng.core';
 import { Component } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
 import { LoginService } from 'src/app/service/loginService';
 
 @Component({
   selector: 'app-login',
-  imports: [RouterLink ,ReactiveFormsModule,FormsModule],
+  imports: [ ReactiveFormsModule,FormsModule],
   templateUrl: './login.component.html',
   styleUrl: './login.component.scss'
 })
 export class LoginComponent {
+    showPassword: boolean = false;
  username = '';
   password = '';
   rememberMe = true;
@@ -20,5 +20,8 @@ export class LoginComponent {
 
   login() {
     this.loginService.login(this.username, this.password, this.rememberMe);
+  }
+  togglePasswordVisibility(): void {
+    this.showPassword = !this.showPassword;
   }
 }

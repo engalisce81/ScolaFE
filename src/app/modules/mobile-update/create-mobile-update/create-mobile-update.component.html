@@ -1,0 +1,114 @@
+<div class="create-container">
+  <div class="header">
+    <h2>Create New Mobile Update</h2>
+    <button type="button" routerLink="/mobileversions" class="btn btn-secondary">Back to List</button>
+  </div>
+
+  <form [formGroup]="updateForm" (ngSubmit)="submit()" class="stage-form">
+
+    <!-- Basic Information Section -->
+    <div class="form-section">
+      <h3>Update Information</h3>
+
+      <div class="form-row">
+
+        <!-- Version -->
+        <div class="form-group">
+          <label for="version">Version *</label>
+          <input
+            id="version"
+            type="text"
+            formControlName="version"
+            class="form-control"
+            [class.is-invalid]="updateForm.get('version')?.invalid && updateForm.get('version')?.touched"
+            placeholder="Enter version number">
+
+          @if (updateForm.get('version')?.invalid && updateForm.get('version')?.touched) {
+            <div class="error-message">Version is required</div>
+          }
+        </div>
+
+        <!-- Platform Dropdown -->
+        <div class="form-group">
+          <label for="platform">Platform *</label>
+          <select
+            id="platform"
+            class="form-control"
+            formControlName="platform"
+            [class.is-invalid]="updateForm.get('platform')?.invalid && updateForm.get('platform')?.touched">
+
+            <option value="" disabled>Select platform</option>
+            <option value="IOS">IOS</option>
+            <option value="Android">Android</option>
+          </select>
+
+          @if (updateForm.get('platform')?.invalid && updateForm.get('platform')?.touched) {
+            <div class="error-message">Platform is required</div>
+          }
+        </div>
+      </div>
+
+      <!-- Description -->
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea
+          id="description"
+          rows="3"
+          formControlName="description"
+          class="form-control"
+          placeholder="Enter update description">
+        </textarea>
+      </div>
+
+      <!-- Force Update -->
+      <div class="form-group">
+        <label>
+          <input type="checkbox" formControlName="isForceUpdate" />
+          Force Update
+        </label>
+      </div>
+
+      <!-- Release Date -->
+      <div class="form-group">
+        <label for="releaseDate">Release Date</label>
+        <input
+          id="releaseDate"
+          type="date"
+          formControlName="releaseDate"
+          class="form-control">
+      </div>
+
+    </div>
+
+    <!-- Form Actions -->
+    <div class="form-actions">
+      <button
+        type="button"
+        routerLink="/mobileversions"
+        class="btn btn-secondary"
+        [disabled]="loading">
+        Cancel
+      </button>
+
+      <button
+        type="submit"
+        class="btn btn-primary"
+        [disabled]="updateForm.invalid || loading">
+
+        @if (loading) {
+          <span class="spinner"></span>
+          Creating...
+        } @else {
+          Create Mobile Update
+        }
+      </button>
+    </div>
+  </form>
+
+  <!-- Loading Overlay -->
+  @if (loading) {
+    <div class="loading-overlay">
+      <div class="loading-spinner">Processing...</div>
+    </div>
+  }
+</div>

@@ -67,6 +67,10 @@ export interface UserDataDTO {
   departmentHeadMessigingAreaName?: string;
   unreadMessageCount: number;
   isSupervisor: boolean;
+  iosVersion?: string;
+  iosVersionIsForse: boolean;
+  androidVersion?: string;
+  androidVersionIsForse: boolean;
 }
 
 export interface UserMobDTO {

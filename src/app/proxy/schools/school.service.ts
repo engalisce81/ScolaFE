@@ -108,7 +108,7 @@ export class SchoolService {
     { apiName: this.apiName,...config });
   
 
- readExcel = (file: File, config?: Partial<Rest.Config>) => {
+  readExcel = (file: File, config?: Partial<Rest.Config>) => {
   const formData = new FormData();
   formData.append('file', file); // اسم الحقل مهم يتطابق مع السيرفر
 
@@ -122,7 +122,6 @@ export class SchoolService {
     ...config 
   });
 };
-
 
   removeUserFromSchool = (schoolId: string, userId: string, config?: Partial<Rest.Config>) =>
     this.restService.request<any, void>({

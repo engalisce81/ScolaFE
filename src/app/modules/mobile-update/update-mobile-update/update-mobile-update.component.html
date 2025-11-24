@@ -1,0 +1,71 @@
+<div class="update-container">
+  <div class="header">
+    <h2>Edit Mobile Update</h2>
+    <button type="button" routerLink="/mobileversions" class="btn btn-secondary">Back to List</button>
+  </div>
+
+  <form [formGroup]="updateForm" (ngSubmit)="submit()" class="mobile-update-form">
+
+    <div class="form-section">
+      <h3>Update Information</h3>
+
+      <div class="form-row">
+
+        <!-- Version -->
+        <div class="form-group">
+          <label for="version">Version *</label>
+          <input id="version" type="text" class="form-control" formControlName="version" />
+        </div>
+
+        <!-- Platform -->
+        <div class="form-group">
+          <label for="platform">Platform *</label>
+          <select id="platform" class="form-control" formControlName="platform">
+            <option value="" disabled>Select platform</option>
+            <option value="iOS">iOS</option>
+            <option value="Android">Android</option>
+          </select>
+        </div>
+
+      </div>
+
+      <!-- Description -->
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea id="description" rows="3" class="form-control" formControlName="description"></textarea>
+      </div>
+
+      <!-- Force Update -->
+      <div class="form-group">
+        <label>
+          <input type="checkbox" formControlName="isForceUpdate" />
+          Force Update
+        </label>
+      </div>
+
+      <!-- Release Date -->
+      <div class="form-group">
+        <label for="releaseDate">Release Date</label>
+        <input id="releaseDate" type="date" class="form-control" formControlName="releaseDate" />
+      </div>
+
+    </div>
+
+    <div class="form-actions">
+      <button type="button" routerLink="/mobileversions" class="btn btn-secondary" [disabled]="loading">
+        Cancel
+      </button>
+
+      <button type="submit" class="btn btn-primary" [disabled]="updateForm.invalid || loading">
+        @if (loading) { Updating... } @else { Update Mobile Update }
+      </button>
+    </div>
+
+  </form>
+
+  @if (loading) {
+    <div class="loading-overlay">
+      <div class="loading-spinner">Processing...</div>
+    </div>
+  }
+</div>

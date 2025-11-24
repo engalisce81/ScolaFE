@@ -63,6 +63,13 @@ function configureRoutes(routesService: RoutesService) {
         order: 8,
         layout: eLayoutType.application,
       },
+      {
+        path: 'mobileversions',
+        name: 'Mobile & Versions',
+        iconClass: 'fas fa-file-contract',
+        order: 9,
+        layout: eLayoutType.application,
+      },
     ]);
   };
 }
