@@ -1,8 +1,8 @@
-import type { AuditedAggregateRoot } from '../volo/abp/domain/entities/auditing/models';
+import type { AuditedAggregateRoot, FullAuditedAggregateRoot } from '../volo/abp/domain/entities/auditing/models';
 import type { Teacher } from '../teachers/models';
 import type { Classroom } from '../classrooms/models';
 
-export interface RegularSupervisor extends AuditedAggregateRoot<string> {
+export interface RegularSupervisor extends FullAuditedAggregateRoot<string> {
   name?: string;
   teacher: Teacher;
   regularSupervisorClasses: RegularSupervisorClasses[];

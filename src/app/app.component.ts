@@ -28,6 +28,8 @@ export class AppComponent {
         key: eThemeLeptonXComponents.ApplicationLayout,
       });
       this.router.navigate(['/accountc']);
-    } 
+    } else{
+      this.router.navigate(['/']);
+    }
   }
 }

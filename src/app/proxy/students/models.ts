@@ -1,16 +1,16 @@
-import type { AuditedAggregateRoot, AuditedEntity } from '../volo/abp/domain/entities/auditing/models';
+import type { FullAuditedAggregateRoot } from '../volo/abp/domain/entities/auditing/models';
 import type { IdentityUser } from '../volo/abp/identity/models';
 import type { School } from '../schools/models';
 import type { Classroom } from '../classrooms/models';
 import type { EntityDto } from '@abp/ng.core';
 
-export interface EducationalRegion extends AuditedEntity<string> {
+export interface EducationalRegion extends FullAuditedAggregateRoot<string> {
   name?: string;
   nameAr?: string;
   students: Student[];
 }
 
-export interface Student extends AuditedAggregateRoot<string> {
+export interface Student extends FullAuditedAggregateRoot<string> {
   userId?: string;
   schoolId?: string;
   educationalRegionId?: string;
@@ -24,7 +24,7 @@ export interface Student extends AuditedAggregateRoot<string> {
   classrooms: StudentClassroom[];
 }
 
-export interface StudentClassroom extends AuditedAggregateRoot<string> {
+export interface StudentClassroom extends FullAuditedAggregateRoot<string> {
   userId?: string;
   classroomId?: string;
   isAccept: boolean;
@@ -33,8 +33,8 @@ export interface StudentClassroom extends AuditedAggregateRoot<string> {
 }
 
 export interface CreateUpdateStudentClassroomDTO {
-  userId?: string;
-  classroomId?: string;
+  userId: string;
+  classroomId: string;
   isAccept: boolean;
 }
 

@@ -1,4 +1,4 @@
-import type { AuditedAggregateRoot } from '../volo/abp/domain/entities/auditing/models';
+import type { FullAuditedAggregateRoot } from '../volo/abp/domain/entities/auditing/models';
 import type { IdentityUser } from '../volo/abp/identity/models';
 import type { Session } from '../sessions/models';
 import type { School } from '../schools/models';
@@ -6,17 +6,17 @@ import type { AcademicDepartment } from '../academic-departments/models';
 import type { AuditedEntityDto } from '@abp/ng.core';
 
 export interface CreateUpdateVisitationDTO {
-  lessonTitle?: string;
-  visitationDate?: string;
-  notes?: string;
-  userId?: string;
-  sessionId?: string;
+  lessonTitle: string;
+  visitationDate: string;
+  notes: string;
+  userId: string;
+  sessionId: string;
   logoURL?: string;
-  schoolId?: string;
-  departmentId?: string;
+  schoolId: string;
+  departmentId: string;
 }
 
-export interface Visitation extends AuditedAggregateRoot<string> {
+export interface Visitation extends FullAuditedAggregateRoot<string> {
   lessonTitle?: string;
   visitationDate?: string;
   notes?: string;

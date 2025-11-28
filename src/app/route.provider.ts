@@ -66,7 +66,7 @@ function configureRoutes(routesService: RoutesService) {
       {
         path: 'mobileversions',
         name: 'Mobile & Versions',
-        iconClass: 'fas fa-file-contract',
+        iconClass: 'fas fa-code-branch',
         order: 9,
         layout: eLayoutType.application,
       },

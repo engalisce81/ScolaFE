@@ -2,8 +2,8 @@ import type { LookUpPublicationDTO } from '../look-up/models';
 import type { AuditedEntityDto, EntityDto, PagedResultDto } from '@abp/ng.core';
 
 export interface CreateUpdateTeachTalkPostSereenDTO {
-  tittle?: string;
-  content?: string;
+  tittle: string;
+  content: string;
   imageURL?: string;
   isVisible: boolean;
 }

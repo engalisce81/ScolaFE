@@ -1,6 +1,6 @@
 import type { AuditedEntityDto } from '@abp/ng.core';
 import type { AccountVisibility } from '../acount-customs/models';
-import type { AuditedAggregateRoot } from '../volo/abp/domain/entities/auditing/models';
+import type { FullAuditedAggregateRoot } from '../volo/abp/domain/entities/auditing/models';
 import type { School } from '../schools/models';
 import type { EducationSubject } from '../education-subjects/models';
 
@@ -19,7 +19,7 @@ export interface ColumnDTO {
 }
 
 export interface CreateUpdateClassTimetableDTO {
-  tableName?: string;
+  tableName: string;
   schoolId?: string;
   gradeLevelId?: string;
   studyRoomId?: string;
@@ -28,7 +28,7 @@ export interface CreateUpdateClassTimetableDTO {
   editableBy: AccountVisibility[];
 }
 
-export interface ClassTimetable extends AuditedAggregateRoot<string> {
+export interface ClassTimetable extends FullAuditedAggregateRoot<string> {
   tableName?: string;
   gradeLevelId?: string;
   studyRoomId?: string;

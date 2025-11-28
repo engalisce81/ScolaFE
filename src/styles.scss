@@ -1,70 +1,4 @@
 /* You can add global styles to this file, and also import other style files */
-
-@keyframes donut-spin {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(360deg);
-  }
-}
-:root {
-  --lpx-logo: url('/assets/images/logo/logo-light.png');
-  --lpx-logo-icon: url('/assets/images/logo/logo-light-thumbnail.png');
-  --bodyColor: #22282e;
-}
-.donut {
-  display: inline-block;
-  border: 4px solid rgba(0, 0, 0, 0.1);
-  border-left-color: #7983ff;
-  border-radius: 50%;
-  width: 30px;
-  height: 30px;
-  animation: donut-spin 1.2s linear infinite;
-
-  &.centered {
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-  }
-}
-
-.abp-logo {
-  background-repeat: no-repeat;
-}
-
-.abp-support {
-  width: 178px;
-  height: 30px;
-  background-image: url('/assets/images/getting-started/abp-support.svg');
-}
-
-.abp-community {
-  width: 215px;
-  height: 30px;
-  background-image: url('/assets/images/getting-started/abp-community.svg');
-}
-
-.abp-blog {
-  width: 142px;
-  height: 30px;
-  background-image: url('/assets/images/getting-started/abp-blog.svg');
-}
-
-.logo-x {
-  width: 20px;
-  height: 20px;
-  background-image: url('/assets/images/getting-started/x.svg');
-}
-* {
-    margin: 0;
-    padding: 0;
-    font-family: "Wix Madefor Text", sans-serif;
-    box-sizing: border-box;
-    white-space: nowrap;
-}
-
 :root {
   /* Primary colors */
   --violet-900: #5E2E91;
@@ -73,7 +7,7 @@
   --blue-500: #3A7BD5;
   --sky-300: #6ECFF6;
 
-    --question-view: var(--sky-300);     /* أزرق فاتح من ألوانك */
+  --question-view: var(--sky-300);     /* أزرق فاتح من ألوانك */
   --question-create: var(--success);  
   /* Backgrounds */
   --bg: #f9fafb;
@@ -109,7 +43,142 @@
   /* Accent animation color */
   --an-color: linear-gradient(to left, #FF7F37, #2563EB);
 }
- .loading-container {
+
+* {
+    margin: 0;
+    padding: 0;
+    font-family: "Wix Madefor Text", sans-serif;
+    box-sizing: border-box;
+    white-space: nowrap;
+}
+
+/* تغيير خلفية الشريط الجانبي */
+.lpx-sidebar {
+  background-color: var(--violet-900) !important;
+}
+
+/* تغيير عناصر القائمة */
+.lpx-sidebar .menu-item {
+  color: var(--bell-300) !important;
+  transition: all 0.3s ease;
+}
+
+.lpx-sidebar .menu-item:hover {
+  background-color: var(--purple-600) !important;
+  color: white !important;
+}
+
+.lpx-sidebar .menu-item.active {
+  background-color: var(--blue-500) !important;
+  color: white !important;
+}
+
+/* تغيير رأس الشريط الجانبي */
+.lpx-sidebar .sidebar-header {
+  background-color: var(--violet-900) !important;
+  color: var(--bell-300) !important;
+}
+
+.lpx-logo-container {
+  background-color: var(--violet-900) !important;
+  color: var(--bell-300) !important;
+}
+
+.lpx-mobile-navbar{
+  background-color: var(--violet-900) !important;
+  color: var(--bell-300) !important;
+}
+.lpx-mobile-nav-items{
+    background-color: var(--violet-900) !important;
+  color: var(--bell-300) !important;
+}
+.lpx-nav-menu {
+  background-color: var(--violet-900) !important;
+  color: var(--bell-300) !important;
+}
+
+.lpx-nav-menu .lpx-menu-item-link.selected, 
+.lpx-nav-menu .lpx-menu-item-link.expanded {
+  background-color: var(--purple-600) !important;
+  color: white !important;
+}
+
+/* تنسيق إضافي للتسلسل الهرمي البصري */
+.lpx-sidebar .menu-item {
+  border-left: 3px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.lpx-sidebar .menu-item:hover {
+  border-left-color: var(--sky-300);
+}
+
+.lpx-sidebar .menu-item.active {
+  border-left-color: var(--sky-300);
+}
+
+/* عناصر القائمة الفرعية في الشريط الجانبي */
+.lpx-nav-menu .lpx-menu-item-link {
+  color: var(--bell-300) !important;
+  transition: all 0.3s ease;
+}
+
+.lpx-nav-menu .lpx-menu-item-link:hover {
+  background-color: var(--purple-600) !important;
+  color: white !important;
+}
+
+/* الأيقونات في الشريط الجانبي - الحل الرئيسي للمشكلة */
+.lpx-sidebar .menu-item i,
+.lpx-sidebar .lpx-menu-item-icon,
+.lpx-sidebar .menu-item .lpx-icon {
+  color: var(--bell-300) !important;
+  transition: color 0.3s ease !important;
+}
+
+.lpx-sidebar .menu-item:hover i,
+.lpx-sidebar .menu-item:hover .lpx-menu-item-icon,
+.lpx-sidebar .menu-item:hover .lpx-icon,
+.lpx-nav-menu .lpx-menu-item-link:hover .lpx-menu-item-icon,
+.lpx-nav-menu .lpx-menu-item-link:hover i {
+  color: white !important;
+}
+
+.lpx-sidebar .menu-item.active i,
+.lpx-sidebar .menu-item.active .lpx-menu-item-icon,
+.lpx-sidebar .menu-item.active .lpx-icon {
+  color: white !important;
+}
+
+/* حل مشكلة الهوفر على الأيقونات مباشرة */
+.lpx-sidebar .lpx-icon:hover {
+  color: white !important;
+  background-color: transparent !important;
+}
+
+/* تحسينات للنسخة المحمولة */
+@media (max-width: 768px) {
+  .lpx-sidebar .menu-item i,
+  .lpx-sidebar .lpx-menu-item-icon,
+  .lpx-sidebar .menu-item .lpx-icon {
+    color: var(--bell-300) !important;
+  }
+  
+  .lpx-sidebar .menu-item:hover i,
+  .lpx-sidebar .menu-item:hover .lpx-menu-item-icon,
+  .lpx-sidebar .menu-item:hover .lpx-icon,
+  .lpx-sidebar .menu-item.active i,
+  .lpx-sidebar .menu-item.active .lpx-menu-item-icon,
+  .lpx-sidebar .menu-item.active .lpx-icon {
+    color: white !important;
+  }
+}
+.lpx-logo-container{
+  overflow: hidden;
+}
+
+
+.loading-container {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -637,4 +706,180 @@
   to {
     transform: rotate(360deg);
   }
+}
+
+/* ===================================== */
+/*        📱 Mobile Responsive Fix        */
+/* ===================================== */
+
+@media (max-width: 768px) {
+
+  /* General Layout */
+  .list-container {
+    padding: 1rem;
+    min-height: auto;
+  }
+
+  /* Toolbar */
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.7rem;
+  }
+
+  .search-input {
+    width: 100%;
+  }
+
+  .btn, 
+  .btn-create, 
+  .btn-view-questions, 
+  .btn-create-question {
+    width: 100%;
+    justify-content: center;
+    padding: 0.8rem;
+  }
+
+  /* Table */
+  .table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .table th,
+  .table td {
+    padding: 0.8rem 1rem;
+    font-size: 0.9rem;
+  }
+
+  .table td.actions {
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .table td.actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Pagination */
+  .pagination {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .pagination .btn {
+    width: 100%;
+  }
+
+  /* Create / Update Pages */
+  .create-container,
+  .update-container {
+    padding: 1.2rem;
+    margin: 1rem;
+  }
+
+  .create-container .header,
+  .update-container .header {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+  }
+
+  form .form-section {
+    padding: 1.2rem;
+  }
+
+  form .form-section .form-row {
+    flex-direction: column;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .form-actions .btn {
+    width: 100%;
+  }
+
+  /* Image preview */
+  .image-preview {
+    width: 150px;
+    height: 150px;
+  }
+
+  .image-preview img {
+    width: 150px;
+    height: 150px;
+  }
+
+  .btn-remove-image {
+    width: 24px;
+    height: 24px;
+    font-size: 14px;
+  }
+
+  /* Delete Card */
+  .delete-confirm-card {
+    width: 90%;
+    padding: 1.5rem;
+  }
+
+}
+@keyframes donut-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+:root {
+  --lpx-logo: url('/assets/images/logo/logo-light.png');
+  --lpx-logo-icon: url('/assets/images/logo/logo-light-thumbnail.png');
+}
+.donut {
+  display: inline-block;
+  border: 4px solid rgba(0, 0, 0, 0.1);
+  border-left-color: #7983ff;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  animation: donut-spin 1.2s linear infinite;
+
+  &.centered {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+}
+
+.abp-logo {
+  background-repeat: no-repeat;
+}
+
+.abp-support {
+  width: 178px;
+  height: 30px;
+  background-image: url('https://scola-dev-be.demo.egisg.com/images/logo/039cc6ad-c6f2-4559-ab39-7d7049b3fb44.png');
+}
+
+.abp-community {
+  width: 215px;
+  height: 30px;
+  background-image: url('https://scola-dev-be.demo.egisg.com/images/logo/039cc6ad-c6f2-4559-ab39-7d7049b3fb44.png');
+}
+
+.abp-blog {
+  width: 142px;
+  height: 30px;
+  background-image: url('https://scola-dev-be.demo.egisg.com/images/logo/039cc6ad-c6f2-4559-ab39-7d7049b3fb44.png');
+}
+
+.logo-x {
+  width: 20px;
+  height: 20px;
+  background-image: url('https://scola-dev-be.demo.egisg.com/images/logo/039cc6ad-c6f2-4559-ab39-7d7049b3fb44.png');
 }

@@ -1,6 +1,6 @@
 import type { AuditedEntityDto } from '@abp/ng.core';
 import type { LookUpDTO } from '../look-up/models';
-import type { AuditedAggregateRoot } from '../volo/abp/domain/entities/auditing/models';
+import type { FullAuditedAggregateRoot } from '../volo/abp/domain/entities/auditing/models';
 import type { AcademicDepartment } from '../academic-departments/models';
 import type { ClassTimetable } from '../calss-timetables/models';
 import type { Teacher } from '../teachers/models';
@@ -25,7 +25,7 @@ export interface EducationSubjectDTO extends AuditedEntityDto<string> {
   departmentName?: string;
 }
 
-export interface EducationSubject extends AuditedAggregateRoot<string> {
+export interface EducationSubject extends FullAuditedAggregateRoot<string> {
   name?: string;
   nameAr?: string;
   description?: string;

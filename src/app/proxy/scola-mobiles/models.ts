@@ -117,6 +117,7 @@ export interface PrivateclassesHomeDTO {
 
 export interface SchoolHomeDTO {
   id?: string;
+  userId?: string;
   name?: string;
   logoURL?: string;
   alreadyJoin: boolean;

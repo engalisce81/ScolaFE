@@ -1,6 +1,6 @@
 import type { AuditedEntityDto } from '@abp/ng.core';
 import type { LookUpDTO } from '../look-up/models';
-import type { AuditedAggregateRoot } from '../volo/abp/domain/entities/auditing/models';
+import type { FullAuditedAggregateRoot } from '../volo/abp/domain/entities/auditing/models';
 import type { Student } from '../students/models';
 import type { Teacher } from '../teachers/models';
 import type { Classroom } from '../classrooms/models';
@@ -12,15 +12,15 @@ import type { EducationStage, GradeLevel } from '../education-stages/models';
 import type { EducationSubject } from '../education-subjects/models';
 
 export interface CreateUpdateSchoolDTO {
-  name?: string;
-  nameAr?: string;
-  address?: string;
-  addressAr?: string;
+  name: string;
+  nameAr: string;
+  address: string;
+  addressAr: string;
   contactEmail?: string;
   contactPhone?: string;
   logoUrl?: string;
-  educationStageId?: string;
-  educationRegionId?: string;
+  educationStageId: string;
+  educationRegionId: string;
 }
 
 export interface MemberSchoolDTO {
@@ -54,7 +54,7 @@ export interface SchoolDTO extends AuditedEntityDto<string> {
   departments: LookUpDTO[];
 }
 
-export interface School extends AuditedAggregateRoot<string> {
+export interface School extends FullAuditedAggregateRoot<string> {
   name?: string;
   nameAr?: string;
   address?: string;
@@ -74,35 +74,35 @@ export interface School extends AuditedAggregateRoot<string> {
   educationSubjects: SchoolEducationSubject[];
 }
 
-export interface SchoolAdmin extends AuditedAggregateRoot<string> {
+export interface SchoolAdmin extends FullAuditedAggregateRoot<string> {
   schoolId?: string;
   adminId?: string;
   school: School;
   admin: IdentityUser;
 }
 
-export interface SchoolDepartment extends AuditedAggregateRoot<string> {
+export interface SchoolDepartment extends FullAuditedAggregateRoot<string> {
   schoolId?: string;
   departmentId?: string;
   school: School;
   department: AcademicDepartment;
 }
 
-export interface SchoolEducationStage extends AuditedAggregateRoot<string> {
+export interface SchoolEducationStage extends FullAuditedAggregateRoot<string> {
   schoolId?: string;
   educationStageId?: string;
   school: School;
   educationStage: EducationStage;
 }
 
-export interface SchoolEducationSubject extends AuditedAggregateRoot<string> {
+export interface SchoolEducationSubject extends FullAuditedAggregateRoot<string> {
   schoolId?: string;
   educationSubjectId?: string;
   school: School;
   educationSubject: EducationSubject;
 }
 
-export interface SchoolGradeLevel extends AuditedAggregateRoot<string> {
+export interface SchoolGradeLevel extends FullAuditedAggregateRoot<string> {
   schoolId?: string;
   gradeLevelId?: string;
   school: School;

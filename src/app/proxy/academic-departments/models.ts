@@ -1,5 +1,5 @@
 import type { AuditedEntityDto } from '@abp/ng.core';
-import type { AuditedAggregateRoot } from '../volo/abp/domain/entities/auditing/models';
+import type { FullAuditedAggregateRoot } from '../volo/abp/domain/entities/auditing/models';
 import type { SchoolDepartment } from '../schools/models';
 import type { Teacher } from '../teachers/models';
 import type { EducationSubject } from '../education-subjects/models';
@@ -7,7 +7,6 @@ import type { IdentityUser } from '../volo/abp/identity/models';
 
 export interface AcademicDepartmentDTO extends AuditedEntityDto<string> {
   name?: string;
-  tenantId?: string;
 }
 
 export interface AcademicDepartmentSupervisorDto {
@@ -28,9 +27,9 @@ export interface CreateUpdateAcademicDepartmentDTO {
 }
 
 export interface CreateUpdateAcademicDepartmentSupervisorDto {
-  userId?: string;
-  academicDepartmentId?: string;
-  schoolId?: string;
+  userId: string;
+  academicDepartmentId: string;
+  schoolId: string;
   isAccept: boolean;
 }
 
@@ -60,7 +59,7 @@ export interface DepartmentInfoDTO {
   canViewProfile: boolean;
 }
 
-export interface AcademicDepartment extends AuditedAggregateRoot<string> {
+export interface AcademicDepartment extends FullAuditedAggregateRoot<string> {
   name?: string;
   nameAr?: string;
   schools: SchoolDepartment[];
@@ -69,7 +68,7 @@ export interface AcademicDepartment extends AuditedAggregateRoot<string> {
   educationalSupervisors: DepartmentEducationalSupervisor[];
 }
 
-export interface DepartmentEducationalSupervisor extends AuditedAggregateRoot<string> {
+export interface DepartmentEducationalSupervisor extends FullAuditedAggregateRoot<string> {
   schoolId?: string;
   departmentId?: string;
   educationalSupervisorId?: string;

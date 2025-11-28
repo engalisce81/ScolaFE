@@ -1,13 +1,13 @@
 import { Environment } from "@abp/ng.core";
 
-const baseUrl = 'https://scola-dev.demo.egisg.com';
+const baseUrl = 'https://scola-dev-fe.demo.egisg.com';
 
 export const environment = {
   production: true,
   application: {
     baseUrl,
     name: 'Scola',
-    logoUrl: '',
+    logoUrl: 'https://scola-dev-be.demo.egisg.com/images/logo/039cc6ad-c6f2-4559-ab39-7d7049b3fb44.png',
   },
   oAuthConfig: {
     issuer: 'https://scola-dev-be.demo.egisg.com/',

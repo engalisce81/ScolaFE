@@ -1,5 +1,5 @@
 import type { AuditedEntityDto } from '@abp/ng.core';
-import type { AuditedAggregateRoot } from '../volo/abp/domain/entities/auditing/models';
+import type { FullAuditedAggregateRoot } from '../volo/abp/domain/entities/auditing/models';
 import type { EducationStage, GradeLevel } from '../education-stages/models';
 import type { School } from '../schools/models';
 import type { RegularSupervisorClasses } from '../regular-supervisors/models';
@@ -84,7 +84,7 @@ export interface StudentMobDTO {
   logoUrl?: string;
 }
 
-export interface Classroom extends AuditedAggregateRoot<string> {
+export interface Classroom extends FullAuditedAggregateRoot<string> {
   name?: string;
   gradeLevelId?: string;
   educationStageId?: string;

@@ -71,6 +71,7 @@ export interface UserDataDTO {
   iosVersionIsForse: boolean;
   androidVersion?: string;
   androidVersionIsForse: boolean;
+  schoolAdminId?: string;
 }
 
 export interface UserMobDTO {

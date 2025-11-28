@@ -1,6 +1,6 @@
 
 export interface CreateUpdatePublicationDTO {
-  description?: string;
+  description: string;
   isAttention: boolean;
   imageURL?: string;
   referanceId?: string;

@@ -1,4 +1,4 @@
-import type { ImageDTO, LangProfialDTO, PasswordDTO, ProfialChangeAllDTO, ProfialDTO, ProfileVisibiltyDTO } from './models';
+import type { ImageDTO, LangProfialDTO, PasswordDTO, ProfialChangeAllDTO, ProfileVisibiltyDTO } from './models';
 import { RestService, Rest } from '@abp/ng.core';
 import type { PagedAndSortedResultRequestDto } from '@abp/ng.core';
 import { Injectable } from '@angular/core';
@@ -11,33 +11,6 @@ import type { MyProfialTeachTalkPostDTO } from '../teach-talk-posts/models';
 })
 export class ProfileUserService {
   apiName = 'Default';
-  
-
-  changeEducationStageByInput = (input: ProfialDTO, config?: Partial<Rest.Config>) =>
-    this.restService.request<any, ResponseAPI<UserDataDTO>>({
-      method: 'POST',
-      url: '/api/app/profile-user/change-education-stage',
-      body: input,
-    },
-    { apiName: this.apiName,...config });
-  
-
-  changeEductionSubjectByInput = (input: ProfialDTO, config?: Partial<Rest.Config>) =>
-    this.restService.request<any, ResponseAPI<UserDataDTO>>({
-      method: 'POST',
-      url: '/api/app/profile-user/change-eduction-subject',
-      body: input,
-    },
-    { apiName: this.apiName,...config });
-  
-
-  changeGradeLevelByInput = (input: ProfialDTO, config?: Partial<Rest.Config>) =>
-    this.restService.request<any, ResponseAPI<UserDataDTO>>({
-      method: 'POST',
-      url: '/api/app/profile-user/change-grade-level',
-      body: input,
-    },
-    { apiName: this.apiName,...config });
   
 
   changeImageByInput = (input: ImageDTO, config?: Partial<Rest.Config>) =>
@@ -62,15 +35,6 @@ export class ProfileUserService {
     this.restService.request<any, void>({
       method: 'POST',
       url: '/api/app/profile-user/change-password',
-      body: input,
-    },
-    { apiName: this.apiName,...config });
-  
-
-  changeSchoolByInput = (input: ProfialDTO, config?: Partial<Rest.Config>) =>
-    this.restService.request<any, ResponseAPI<UserDataDTO>>({
-      method: 'POST',
-      url: '/api/app/profile-user/change-school',
       body: input,
     },
     { apiName: this.apiName,...config });

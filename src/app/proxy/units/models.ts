@@ -1,15 +1,15 @@
 import type { EntityDto } from '@abp/ng.core';
 
 export interface CreateUpdateUnitDTO {
-  name?: string;
-  description?: string;
+  name: string;
+  description: string;
   dateExplainUnit?: string;
   gradeLevelId?: string;
 }
 
 export interface CreateUpdateUnitTeacherDTO {
-  userId?: string;
-  unitId?: string;
+  userId: string;
+  unitId: string;
   isCompelet: boolean;
 }
 

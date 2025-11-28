@@ -3,15 +3,15 @@ import type { AuditedAggregateRoot } from '../volo/abp/domain/entities/auditing/
 import type { School } from '../schools/models';
 
 export interface CreateUpdateMessagingAreaDTO {
-  name?: string;
-  messagingAreaTypeId?: string;
-  messagingAreaRefId?: string;
+  name: string;
+  messagingAreaTypeId: string;
+  messagingAreaRefId: string;
   schoolId?: string;
 }
 
 export interface CreateUpdateMessagingAreaSuperVisorDto {
-  schoolId?: string;
-  mesagingAreaName?: string;
+  schoolId: string;
+  mesagingAreaName: string;
   logoUrl?: string;
   userIds: string[];
 }
@@ -52,6 +52,9 @@ export interface UserSupervisorDto {
   roleName?: string;
   logoUrl?: string;
   isGeneralSupervisor: boolean;
+  canSendMessage: boolean;
+  canViewImg: boolean;
+  canViewProfile: boolean;
 }
 
 export interface MessagingArea extends AuditedAggregateRoot<string> {

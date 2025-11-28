@@ -11,9 +11,9 @@ export interface ArticalDTO extends EntityDto<string> {
 }
 
 export interface CreateUpdateArticalDTO {
-  schoolId?: string;
-  tittle?: string;
-  description?: string;
+  schoolId: string;
+  tittle: string;
+  description: string;
   logoURL?: string;
   isArtical: boolean;
 }

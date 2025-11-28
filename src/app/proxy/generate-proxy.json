@@ -5601,6 +5601,21 @@
               },
               "allowAnonymous": null,
               "implementFrom": "ISG.Scola.FileUploads.FileUploadController"
+            },
+            "DownloadExcelAsync": {
+              "uniqueName": "DownloadExcelAsync",
+              "name": "DownloadExcelAsync",
+              "httpMethod": "GET",
+              "url": "api/image/get-school-excel",
+              "supportedVersions": [],
+              "parametersOnMethod": [],
+              "parameters": [],
+              "returnValue": {
+                "type": "Microsoft.AspNetCore.Mvc.FileContentResult",
+                "typeSimple": "Microsoft.AspNetCore.Mvc.FileContentResult"
+              },
+              "allowAnonymous": null,
+              "implementFrom": "ISG.Scola.FileUploads.FileUploadController"
             }
           }
         },
@@ -7775,43 +7790,6 @@
               "allowAnonymous": false,
               "implementFrom": "ISG.Scola.Profials.ProfileUserAppService"
             },
-            "ChangeSchoolByInput": {
-              "uniqueName": "ChangeSchoolByInput",
-              "name": "ChangeSchool",
-              "httpMethod": "POST",
-              "url": "api/app/profile-user/change-school",
-              "supportedVersions": [],
-              "parametersOnMethod": [
-                {
-                  "name": "input",
-                  "typeAsString": "ISG.Scola.Profials.ProfialDTO, ISG.Scola.Application.Contracts",
-                  "type": "ISG.Scola.Profials.ProfialDTO",
-                  "typeSimple": "ISG.Scola.Profials.ProfialDTO",
-                  "isOptional": false,
-                  "defaultValue": null
-                }
-              ],
-              "parameters": [
-                {
-                  "nameOnMethod": "input",
-                  "name": "input",
-                  "jsonName": null,
-                  "type": "ISG.Scola.Profials.ProfialDTO",
-                  "typeSimple": "ISG.Scola.Profials.ProfialDTO",
-                  "isOptional": false,
-                  "defaultValue": null,
-                  "constraintTypes": null,
-                  "bindingSourceId": "Body",
-                  "descriptorName": ""
-                }
-              ],
-              "returnValue": {
-                "type": "ISG.Scola.Global.ResponseAPI<ISG.Scola.Global.UserDataDTO>",
-                "typeSimple": "ISG.Scola.Global.ResponseAPI<ISG.Scola.Global.UserDataDTO>"
-              },
-              "allowAnonymous": false,
-              "implementFrom": "ISG.Scola.Profials.ProfileUserAppService"
-            },
             "ChangeImageByInput": {
               "uniqueName": "ChangeImageByInput",
               "name": "ChangeImage",
@@ -7849,80 +7827,6 @@
               "allowAnonymous": false,
               "implementFrom": "ISG.Scola.Profials.ProfileUserAppService"
             },
-            "ChangeEducationStageByInput": {
-              "uniqueName": "ChangeEducationStageByInput",
-              "name": "ChangeEducationStage",
-              "httpMethod": "POST",
-              "url": "api/app/profile-user/change-education-stage",
-              "supportedVersions": [],
-              "parametersOnMethod": [
-                {
-                  "name": "input",
-                  "typeAsString": "ISG.Scola.Profials.ProfialDTO, ISG.Scola.Application.Contracts",
-                  "type": "ISG.Scola.Profials.ProfialDTO",
-                  "typeSimple": "ISG.Scola.Profials.ProfialDTO",
-                  "isOptional": false,
-                  "defaultValue": null
-                }
-              ],
-              "parameters": [
-                {
-                  "nameOnMethod": "input",
-                  "name": "input",
-                  "jsonName": null,
-                  "type": "ISG.Scola.Profials.ProfialDTO",
-                  "typeSimple": "ISG.Scola.Profials.ProfialDTO",
-                  "isOptional": false,
-                  "defaultValue": null,
-                  "constraintTypes": null,
-                  "bindingSourceId": "Body",
-                  "descriptorName": ""
-                }
-              ],
-              "returnValue": {
-                "type": "ISG.Scola.Global.ResponseAPI<ISG.Scola.Global.UserDataDTO>",
-                "typeSimple": "ISG.Scola.Global.ResponseAPI<ISG.Scola.Global.UserDataDTO>"
-              },
-              "allowAnonymous": false,
-              "implementFrom": "ISG.Scola.Profials.ProfileUserAppService"
-            },
-            "ChangeGradeLevelByInput": {
-              "uniqueName": "ChangeGradeLevelByInput",
-              "name": "ChangeGradeLevel",
-              "httpMethod": "POST",
-              "url": "api/app/profile-user/change-grade-level",
-              "supportedVersions": [],
-              "parametersOnMethod": [
-                {
-                  "name": "input",
-                  "typeAsString": "ISG.Scola.Profials.ProfialDTO, ISG.Scola.Application.Contracts",
-                  "type": "ISG.Scola.Profials.ProfialDTO",
-                  "typeSimple": "ISG.Scola.Profials.ProfialDTO",
-                  "isOptional": false,
-                  "defaultValue": null
-                }
-              ],
-              "parameters": [
-                {
-                  "nameOnMethod": "input",
-                  "name": "input",
-                  "jsonName": null,
-                  "type": "ISG.Scola.Profials.ProfialDTO",
-                  "typeSimple": "ISG.Scola.Profials.ProfialDTO",
-                  "isOptional": false,
-                  "defaultValue": null,
-                  "constraintTypes": null,
-                  "bindingSourceId": "Body",
-                  "descriptorName": ""
-                }
-              ],
-              "returnValue": {
-                "type": "ISG.Scola.Global.ResponseAPI<ISG.Scola.Global.UserDataDTO>",
-                "typeSimple": "ISG.Scola.Global.ResponseAPI<ISG.Scola.Global.UserDataDTO>"
-              },
-              "allowAnonymous": false,
-              "implementFrom": "ISG.Scola.Profials.ProfileUserAppService"
-            },
             "ChangeLangByInput": {
               "uniqueName": "ChangeLangByInput",
               "name": "ChangeLang",
@@ -7946,43 +7850,6 @@
                   "jsonName": null,
                   "type": "ISG.Scola.Profials.LangProfialDTO",
                   "typeSimple": "ISG.Scola.Profials.LangProfialDTO",
-                  "isOptional": false,
-                  "defaultValue": null,
-                  "constraintTypes": null,
-                  "bindingSourceId": "Body",
-                  "descriptorName": ""
-                }
-              ],
-              "returnValue": {
-                "type": "ISG.Scola.Global.ResponseAPI<ISG.Scola.Global.UserDataDTO>",
-                "typeSimple": "ISG.Scola.Global.ResponseAPI<ISG.Scola.Global.UserDataDTO>"
-              },
-              "allowAnonymous": false,
-              "implementFrom": "ISG.Scola.Profials.ProfileUserAppService"
-            },
-            "ChangeEductionSubjectByInput": {
-              "uniqueName": "ChangeEductionSubjectByInput",
-              "name": "ChangeEductionSubject",
-              "httpMethod": "POST",
-              "url": "api/app/profile-user/change-eduction-subject",
-              "supportedVersions": [],
-              "parametersOnMethod": [
-                {
-                  "name": "input",
-                  "typeAsString": "ISG.Scola.Profials.ProfialDTO, ISG.Scola.Application.Contracts",
-                  "type": "ISG.Scola.Profials.ProfialDTO",
-                  "typeSimple": "ISG.Scola.Profials.ProfialDTO",
-                  "isOptional": false,
-                  "defaultValue": null
-                }
-              ],
-              "parameters": [
-                {
-                  "nameOnMethod": "input",
-                  "name": "input",
-                  "jsonName": null,
-                  "type": "ISG.Scola.Profials.ProfialDTO",
-                  "typeSimple": "ISG.Scola.Profials.ProfialDTO",
                   "isOptional": false,
                   "defaultValue": null,
                   "constraintTypes": null,
@@ -15145,7 +15012,7 @@
   },
   "types": {
     "ISG.Scola.AcademicDepartments.AcademicDepartment": {
-      "baseType": "Volo.Abp.Domain.Entities.Auditing.AuditedAggregateRoot<System.Guid>",
+      "baseType": "Volo.Abp.Domain.Entities.Auditing.FullAuditedAggregateRoot<System.Guid>",
       "isEnum": false,
       "enumNames": null,
       "enumValues": null,
@@ -15237,18 +15104,6 @@
           "jsonName": null,
           "type": "System.String",
           "typeSimple": "string",
-          "isRequired": false,
-          "minLength": null,
-          "maxLength": null,
-          "minimum": null,
-          "maximum": null,
-          "regex": null
-        },
-        {
-          "name": "TenantId",
-          "jsonName": null,
-          "type": "System.Guid?",
-          "typeSimple": "string?",
           "isRequired": false,
           "minLength": null,
           "maxLength": null,
@@ -15420,7 +15275,7 @@
           "jsonName": null,
           "type": "System.Guid",
           "typeSimple": "string",
-          "isRequired": false,
+          "isRequired": true,
           "minLength": null,
           "maxLength": null,
           "minimum": null,
@@ -15432,7 +15287,7 @@
           "jsonName": null,
           "type": "System.Guid",
           "typeSimple": "string",
-          "isRequired": false,
+          "isRequired": true,
           "minLength": null,
           "maxLength": null,
           "minimum": null,
@@ -15444,7 +15299,7 @@
           "jsonName": null,
           "type": "System.Guid",
           "typeSimple": "string",
-          "isRequired": false,
+          "isRequired": true,
           "minLength": null,
           "maxLength": null,
           "minimum": null,
@@ -15466,7 +15321,7 @@
       ]
     },
     "ISG.Scola.AcademicDepartments.DepartmentEducationalSupervisor": {
-      "baseType": "Volo.Abp.Domain.Entities.Auditing.AuditedAggregateRoot<System.Guid>",
+      "baseType": "Volo.Abp.Domain.Entities.Auditing.FullAuditedAggregateRoot<System.Guid>",
       "isEnum": false,
       "enumNames": null,
       "enumValues": null,
@@ -16218,7 +16073,7 @@
           "jsonName": null,
           "type": "System.Guid",
           "typeSimple": "string",
-          "isRequired": false,
+          "isRequired": true,
           "minLength": null,
           "maxLength": null,
           "minimum": null,
@@ -16230,7 +16085,7 @@
           "jsonName": null,
           "type": "System.String",
           "typeSimple": "string",
-          "isRequired": false,
+          "isRequired": true,
           "minLength": null,
           "maxLength": null,
           "minimum": null,
@@ -16242,7 +16097,7 @@
           "jsonName": null,
           "type": "System.String",
           "typeSimple": "string",
-          "isRequired": false,
+          "isRequired": true,
           "minLength": null,
           "maxLength": null,
           "minimum": null,
@@ -16276,7 +16131,7 @@
       ]
     },
     "ISG.Scola.CalssTimetables.ClassTimetable": {
-      "baseType": "Volo.Abp.Domain.Entities.Auditing.AuditedAggregateRoot<System.Guid>",
+      "baseType": "Volo.Abp.Domain.Entities.Auditing.FullAuditedAggregateRoot<System.Guid>",
       "isEnum": false,
       "enumNames": null,
       "enumValues": null,
@@ -16482,7 +16337,7 @@
           "jsonName": null,
           "type": "System.String",
           "typeSimple": "string",
-          "isRequired": false,
+          "isRequired": true,
           "minLength": null,
           "maxLength": null,
           "minimum": null,
@@ -16564,7 +16419,7 @@
       ]
     },
     "ISG.Scola.Classrooms.Classroom": {
-      "baseType": "Volo.Abp.Domain.Entities.Auditing.AuditedAggregateRoot<System.Guid>",
+      "baseType": "Volo.Abp.Domain.Entities.Auditing.FullAuditedAggregateRoot<System.Guid>",
       "isEnum": false,
       "enumNames": null,
       "enumValues": null,
@@ -17526,7 +17381,7 @@
           "jsonName": null,
           "type": "System.String",
           "typeSimple": "string",
-          "isRequired": false,
+          "isRequired": true,
           "minLength": null,
           "maxLength": null,
           "minimum": null,
@@ -17538,7 +17393,7 @@
           "jsonName": null,
           "type": "System.String",
           "typeSimple": "string",
-          "isRequired": false,
+          "isRequired": true,
           "minLength": null,
           "maxLength": null,
           "minimum": null,
@@ -17659,7 +17514,7 @@
       ]
     },
     "ISG.Scola.EducationStages.EducationStage": {
-      "baseType": "Volo.Abp.Domain.Entities.Auditing.AuditedAggregateRoot<System.Guid>",
+      "baseType": "Volo.Abp.Domain.Entities.Auditing.FullAuditedAggregateRoot<System.Guid>",
       "isEnum": false,
       "enumNames": null,
       "enumValues": null,
@@ -17773,7 +17628,7 @@
       ]
     },
     "ISG.Scola.EducationStages.GradeLevel": {
-      "baseType": "Volo.Abp.Domain.Entities.Auditing.AuditedAggregateRoot<System.Guid>",
+      "baseType": "Volo.Abp.Domain.Entities.Auditing.FullAuditedAggregateRoot<System.Guid>",
       "isEnum": false,
       "enumNames": null,
       "enumValues": null,
@@ -18004,7 +17859,7 @@
       ]
     },
     "ISG.Scola.EducationSubjects.EducationSubject": {
-      "baseType": "Volo.Abp.Domain.Entities.Auditing.AuditedAggregateRoot<System.Guid>",
+      "baseType": "Volo.Abp.Domain.Entities.Auditing.FullAuditedAggregateRoot<System.Guid>",
       "isEnum": false,
       "enumNames": null,
       "enumValues": null,
@@ -19184,6 +19039,18 @@
           "minimum": null,
           "maximum": null,
           "regex": null
+        },
+        {
+          "name": "SchoolAdminId",
+          "jsonName": null,
+          "type": "System.Guid?",
+          "typeSimple": "string?",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
         }
       ]
     },
@@ -19469,7 +19336,7 @@
           "jsonName": null,
           "type": "System.Guid",
           "typeSimple": "string",
-          "isRequired": false,
+          "isRequired": true,
           "minLength": null,
           "maxLength": null,
           "minimum": null,
@@ -19481,7 +19348,7 @@
           "jsonName": null,
           "type": "System.Guid",
           "typeSimple": "string",
-          "isRequired": false,
+          "isRequired": true,
           "minLength": null,
           "maxLength": null,
           "minimum": null,
@@ -19493,7 +19360,7 @@
           "jsonName": null,
           "type": "System.String",
           "typeSimple": "string",
-          "isRequired": false,
+          "isRequired": true,
           "minLength": null,
           "maxLength": null,
           "minimum": null,
@@ -19949,7 +19816,7 @@
           "jsonName": null,
           "type": "System.String",
           "typeSimple": "string",
-          "isRequired": false,
+          "isRequired": true,
           "minLength": null,
           "maxLength": null,
           "minimum": null,
@@ -19961,7 +19828,7 @@
           "jsonName": null,
           "type": "System.Guid",
           "typeSimple": "string",
-          "isRequired": false,
+          "isRequired": true,
           "minLength": null,
           "maxLength": null,
           "minimum": null,
@@ -19973,7 +19840,7 @@
           "jsonName": null,
           "type": "System.Guid",
           "typeSimple": "string",
-          "isRequired": false,
+          "isRequired": true,
           "minLength": null,
           "maxLength": null,
           "minimum": null,
@@ -20006,7 +19873,7 @@
           "jsonName": null,
           "type": "System.Guid",
           "typeSimple": "string",
-          "isRequired": false,
+          "isRequired": true,
           "minLength": null,
           "maxLength": null,
           "minimum": null,
@@ -20018,7 +19885,7 @@
           "jsonName": null,
           "type": "System.String",
           "typeSimple": "string",
-          "isRequired": false,
+          "isRequired": true,
           "minLength": null,
           "maxLength": null,
           "minimum": null,
@@ -20486,6 +20353,42 @@
         },
         {
           "name": "IsGeneralSupervisor",
+          "jsonName": null,
+          "type": "System.Boolean",
+          "typeSimple": "boolean",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "CanSendMessage",
+          "jsonName": null,
+          "type": "System.Boolean",
+          "typeSimple": "boolean",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "CanViewImg",
+          "jsonName": null,
+          "type": "System.Boolean",
+          "typeSimple": "boolean",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "CanViewProfile",
           "jsonName": null,
           "type": "System.Boolean",
           "typeSimple": "boolean",
@@ -21349,6 +21252,30 @@
       "genericArguments": null,
       "properties": [
         {
+          "name": "Name",
+          "jsonName": null,
+          "type": "System.String",
+          "typeSimple": "string",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "EducationRegionId",
+          "jsonName": null,
+          "type": "System.Guid?",
+          "typeSimple": "string?",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
           "name": "SchoolId",
           "jsonName": null,
           "type": "System.Guid?",
@@ -21425,39 +21352,6 @@
           "jsonName": null,
           "type": "[System.Guid]",
           "typeSimple": "[string]",
-          "isRequired": false,
-          "minLength": null,
-          "maxLength": null,
-          "minimum": null,
-          "maximum": null,
-          "regex": null
-        }
-      ]
-    },
-    "ISG.Scola.Profials.ProfialDTO": {
-      "baseType": null,
-      "isEnum": false,
-      "enumNames": null,
-      "enumValues": null,
-      "genericArguments": null,
-      "properties": [
-        {
-          "name": "Id",
-          "jsonName": null,
-          "type": "System.Guid",
-          "typeSimple": "string",
-          "isRequired": false,
-          "minLength": null,
-          "maxLength": null,
-          "minimum": null,
-          "maximum": null,
-          "regex": null
-        },
-        {
-          "name": "Name",
-          "jsonName": null,
-          "type": "System.String",
-          "typeSimple": "string",
           "isRequired": false,
           "minLength": null,
           "maxLength": null,
@@ -21545,9 +21439,9 @@
           "jsonName": null,
           "type": "System.String",
           "typeSimple": "string",
-          "isRequired": false,
+          "isRequired": true,
           "minLength": null,
-          "maxLength": null,
+          "maxLength": 500,
           "minimum": null,
           "maximum": null,
           "regex": null
@@ -21708,7 +21602,7 @@
       ]
     },
     "ISG.Scola.RegularSupervisors.RegularSupervisor": {
-      "baseType": "Volo.Abp.Domain.Entities.Auditing.AuditedAggregateRoot<System.Guid>",
+      "baseType": "Volo.Abp.Domain.Entities.Auditing.FullAuditedAggregateRoot<System.Guid>",
       "isEnum": false,
       "enumNames": null,
       "enumValues": null,
@@ -21899,9 +21793,9 @@
           "jsonName": null,
           "type": "System.String",
           "typeSimple": "string",
-          "isRequired": false,
+          "isRequired": true,
           "minLength": null,
-          "maxLength": null,
+          "maxLength": 270,
           "minimum": null,
           "maximum": null,
           "regex": null
@@ -21911,9 +21805,9 @@
           "jsonName": null,
           "type": "System.String",
           "typeSimple": "string",
-          "isRequired": false,
+          "isRequired": true,
           "minLength": null,
-          "maxLength": null,
+          "maxLength": 270,
           "minimum": null,
           "maximum": null,
           "regex": null
@@ -21923,9 +21817,9 @@
           "jsonName": null,
           "type": "System.String",
           "typeSimple": "string",
-          "isRequired": false,
+          "isRequired": true,
           "minLength": null,
-          "maxLength": null,
+          "maxLength": 500,
           "minimum": null,
           "maximum": null,
           "regex": null
@@ -21935,9 +21829,9 @@
           "jsonName": null,
           "type": "System.String",
           "typeSimple": "string",
-          "isRequired": false,
+          "isRequired": true,
           "minLength": null,
-          "maxLength": null,
+          "maxLength": 500,
           "minimum": null,
           "maximum": null,
           "regex": null
@@ -21983,7 +21877,7 @@
           "jsonName": null,
           "type": "System.Guid",
           "typeSimple": "string",
-          "isRequired": false,
+          "isRequired": true,
           "minLength": null,
           "maxLength": null,
           "minimum": null,
@@ -21995,7 +21889,7 @@
           "jsonName": null,
           "type": "System.Guid",
           "typeSimple": "string",
-          "isRequired": false,
+          "isRequired": true,
           "minLength": null,
           "maxLength": null,
           "minimum": null,
@@ -22146,7 +22040,7 @@
       ]
     },
     "ISG.Scola.Schools.School": {
-      "baseType": "Volo.Abp.Domain.Entities.Auditing.AuditedAggregateRoot<System.Guid>",
+      "baseType": "Volo.Abp.Domain.Entities.Auditing.FullAuditedAggregateRoot<System.Guid>",
       "isEnum": false,
       "enumNames": null,
       "enumValues": null,
@@ -22359,7 +22253,7 @@
       ]
     },
     "ISG.Scola.Schools.SchoolAdmin": {
-      "baseType": "Volo.Abp.Domain.Entities.Auditing.AuditedAggregateRoot<System.Guid>",
+      "baseType": "Volo.Abp.Domain.Entities.Auditing.FullAuditedAggregateRoot<System.Guid>",
       "isEnum": false,
       "enumNames": null,
       "enumValues": null,
@@ -22416,7 +22310,7 @@
       ]
     },
     "ISG.Scola.Schools.SchoolDepartment": {
-      "baseType": "Volo.Abp.Domain.Entities.Auditing.AuditedAggregateRoot<System.Guid>",
+      "baseType": "Volo.Abp.Domain.Entities.Auditing.FullAuditedAggregateRoot<System.Guid>",
       "isEnum": false,
       "enumNames": null,
       "enumValues": null,
@@ -22650,7 +22544,7 @@
       ]
     },
     "ISG.Scola.Schools.SchoolEducationStage": {
-      "baseType": "Volo.Abp.Domain.Entities.Auditing.AuditedAggregateRoot<System.Guid>",
+      "baseType": "Volo.Abp.Domain.Entities.Auditing.FullAuditedAggregateRoot<System.Guid>",
       "isEnum": false,
       "enumNames": null,
       "enumValues": null,
@@ -22707,7 +22601,7 @@
       ]
     },
     "ISG.Scola.Schools.SchoolEducationSubject": {
-      "baseType": "Volo.Abp.Domain.Entities.Auditing.AuditedAggregateRoot<System.Guid>",
+      "baseType": "Volo.Abp.Domain.Entities.Auditing.FullAuditedAggregateRoot<System.Guid>",
       "isEnum": false,
       "enumNames": null,
       "enumValues": null,
@@ -22764,7 +22658,7 @@
       ]
     },
     "ISG.Scola.Schools.SchoolGradeLevel": {
-      "baseType": "Volo.Abp.Domain.Entities.Auditing.AuditedAggregateRoot<System.Guid>",
+      "baseType": "Volo.Abp.Domain.Entities.Auditing.FullAuditedAggregateRoot<System.Guid>",
       "isEnum": false,
       "enumNames": null,
       "enumValues": null,
@@ -23899,6 +23793,18 @@
           "regex": null
         },
         {
+          "name": "UserId",
+          "jsonName": null,
+          "type": "System.Guid?",
+          "typeSimple": "string?",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
           "name": "Name",
           "jsonName": null,
           "type": "System.String",
@@ -24785,7 +24691,7 @@
           "jsonName": null,
           "type": "System.Guid",
           "typeSimple": "string",
-          "isRequired": false,
+          "isRequired": true,
           "minLength": null,
           "maxLength": null,
           "minimum": null,
@@ -24797,7 +24703,7 @@
           "jsonName": null,
           "type": "System.Guid",
           "typeSimple": "string",
-          "isRequired": false,
+          "isRequired": true,
           "minLength": null,
           "maxLength": null,
           "minimum": null,
@@ -24852,7 +24758,7 @@
       ]
     },
     "ISG.Scola.Students.EducationalRegion": {
-      "baseType": "Volo.Abp.Domain.Entities.Auditing.AuditedEntity<System.Guid>",
+      "baseType": "Volo.Abp.Domain.Entities.Auditing.FullAuditedAggregateRoot<System.Guid>",
       "isEnum": false,
       "enumNames": null,
       "enumValues": null,
@@ -24897,7 +24803,7 @@
       ]
     },
     "ISG.Scola.Students.Student": {
-      "baseType": "Volo.Abp.Domain.Entities.Auditing.AuditedAggregateRoot<System.Guid>",
+      "baseType": "Volo.Abp.Domain.Entities.Auditing.FullAuditedAggregateRoot<System.Guid>",
       "isEnum": false,
       "enumNames": null,
       "enumValues": null,
@@ -25038,7 +24944,7 @@
       ]
     },
     "ISG.Scola.Students.StudentClassroom": {
-      "baseType": "Volo.Abp.Domain.Entities.Auditing.AuditedAggregateRoot<System.Guid>",
+      "baseType": "Volo.Abp.Domain.Entities.Auditing.FullAuditedAggregateRoot<System.Guid>",
       "isEnum": false,
       "enumNames": null,
       "enumValues": null,
@@ -25280,7 +25186,7 @@
           "jsonName": null,
           "type": "System.String",
           "typeSimple": "string",
-          "isRequired": false,
+          "isRequired": true,
           "minLength": null,
           "maxLength": null,
           "minimum": null,
@@ -25292,7 +25198,7 @@
           "jsonName": null,
           "type": "System.String",
           "typeSimple": "string",
-          "isRequired": false,
+          "isRequired": true,
           "minLength": null,
           "maxLength": null,
           "minimum": null,
@@ -25302,7 +25208,7 @@
       ]
     },
     "ISG.Scola.StudyRooms.StudyRoom": {
-      "baseType": "Volo.Abp.Domain.Entities.Auditing.AuditedAggregateRoot<System.Guid>",
+      "baseType": "Volo.Abp.Domain.Entities.Auditing.FullAuditedAggregateRoot<System.Guid>",
       "isEnum": false,
       "enumNames": null,
       "enumValues": null,
@@ -25380,7 +25286,7 @@
       ]
     },
     "ISG.Scola.Teachers.Teacher": {
-      "baseType": "Volo.Abp.Domain.Entities.Auditing.AuditedAggregateRoot<System.Guid>",
+      "baseType": "Volo.Abp.Domain.Entities.Auditing.FullAuditedAggregateRoot<System.Guid>",
       "isEnum": false,
       "enumNames": null,
       "enumValues": null,
@@ -25556,7 +25462,7 @@
           "jsonName": null,
           "type": "System.String",
           "typeSimple": "string",
-          "isRequired": false,
+          "isRequired": true,
           "minLength": null,
           "maxLength": null,
           "minimum": null,
@@ -25568,7 +25474,7 @@
           "jsonName": null,
           "type": "System.String",
           "typeSimple": "string",
-          "isRequired": false,
+          "isRequired": true,
           "minLength": null,
           "maxLength": null,
           "minimum": null,
@@ -26264,7 +26170,7 @@
           "jsonName": null,
           "type": "System.String",
           "typeSimple": "string",
-          "isRequired": false,
+          "isRequired": true,
           "minLength": null,
           "maxLength": null,
           "minimum": null,
@@ -26276,7 +26182,7 @@
           "jsonName": null,
           "type": "System.String",
           "typeSimple": "string",
-          "isRequired": false,
+          "isRequired": true,
           "minLength": null,
           "maxLength": null,
           "minimum": null,
@@ -26321,7 +26227,7 @@
           "jsonName": null,
           "type": "System.Guid",
           "typeSimple": "string",
-          "isRequired": false,
+          "isRequired": true,
           "minLength": null,
           "maxLength": null,
           "minimum": null,
@@ -26333,7 +26239,7 @@
           "jsonName": null,
           "type": "System.Guid",
           "typeSimple": "string",
-          "isRequired": false,
+          "isRequired": true,
           "minLength": null,
           "maxLength": null,
           "minimum": null,
@@ -26717,7 +26623,7 @@
           "jsonName": null,
           "type": "System.String",
           "typeSimple": "string",
-          "isRequired": false,
+          "isRequired": true,
           "minLength": null,
           "maxLength": null,
           "minimum": null,
@@ -26729,7 +26635,7 @@
           "jsonName": null,
           "type": "System.DateTime",
           "typeSimple": "string",
-          "isRequired": false,
+          "isRequired": true,
           "minLength": null,
           "maxLength": null,
           "minimum": null,
@@ -26741,7 +26647,7 @@
           "jsonName": null,
           "type": "System.String",
           "typeSimple": "string",
-          "isRequired": false,
+          "isRequired": true,
           "minLength": null,
           "maxLength": null,
           "minimum": null,
@@ -26753,7 +26659,7 @@
           "jsonName": null,
           "type": "System.Guid",
           "typeSimple": "string",
-          "isRequired": false,
+          "isRequired": true,
           "minLength": null,
           "maxLength": null,
           "minimum": null,
@@ -26765,7 +26671,7 @@
           "jsonName": null,
           "type": "System.Guid",
           "typeSimple": "string",
-          "isRequired": false,
+          "isRequired": true,
           "minLength": null,
           "maxLength": null,
           "minimum": null,
@@ -26789,7 +26695,7 @@
           "jsonName": null,
           "type": "System.Guid",
           "typeSimple": "string",
-          "isRequired": false,
+          "isRequired": true,
           "minLength": null,
           "maxLength": null,
           "minimum": null,
@@ -26801,7 +26707,7 @@
           "jsonName": null,
           "type": "System.Guid",
           "typeSimple": "string",
-          "isRequired": false,
+          "isRequired": true,
           "minLength": null,
           "maxLength": null,
           "minimum": null,
@@ -26811,7 +26717,7 @@
       ]
     },
     "ISG.Scola.Visitations.Visitation": {
-      "baseType": "Volo.Abp.Domain.Entities.Auditing.AuditedAggregateRoot<System.Guid>",
+      "baseType": "Volo.Abp.Domain.Entities.Auditing.FullAuditedAggregateRoot<System.Guid>",
       "isEnum": false,
       "enumNames": null,
       "enumValues": null,
@@ -27269,6 +27175,104 @@
         }
       ]
     },
+    "Microsoft.AspNetCore.Mvc.ActionResult": {
+      "baseType": null,
+      "isEnum": false,
+      "enumNames": null,
+      "enumValues": null,
+      "genericArguments": null,
+      "properties": []
+    },
+    "Microsoft.AspNetCore.Mvc.FileContentResult": {
+      "baseType": "Microsoft.AspNetCore.Mvc.FileResult",
+      "isEnum": false,
+      "enumNames": null,
+      "enumValues": null,
+      "genericArguments": null,
+      "properties": [
+        {
+          "name": "FileContents",
+          "jsonName": null,
+          "type": "[System.Byte]",
+          "typeSimple": "[number]",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        }
+      ]
+    },
+    "Microsoft.AspNetCore.Mvc.FileResult": {
+      "baseType": "Microsoft.AspNetCore.Mvc.ActionResult",
+      "isEnum": false,
+      "enumNames": null,
+      "enumValues": null,
+      "genericArguments": null,
+      "properties": [
+        {
+          "name": "ContentType",
+          "jsonName": null,
+          "type": "System.String",
+          "typeSimple": "string",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "FileDownloadName",
+          "jsonName": null,
+          "type": "System.String",
+          "typeSimple": "string",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "LastModified",
+          "jsonName": null,
+          "type": "System.DateTimeOffset?",
+          "typeSimple": "string?",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "EntityTag",
+          "jsonName": null,
+          "type": "Microsoft.Net.Http.Headers.EntityTagHeaderValue",
+          "typeSimple": "Microsoft.Net.Http.Headers.EntityTagHeaderValue",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "EnableRangeProcessing",
+          "jsonName": null,
+          "type": "System.Boolean",
+          "typeSimple": "boolean",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        }
+      ]
+    },
     "Microsoft.AspNetCore.Mvc.IActionResult": {
       "baseType": null,
       "isEnum": false,
@@ -27276,6 +27280,120 @@
       "enumValues": null,
       "genericArguments": null,
       "properties": []
+    },
+    "Microsoft.Extensions.Primitives.StringSegment": {
+      "baseType": "System.ValueType",
+      "isEnum": false,
+      "enumNames": null,
+      "enumValues": null,
+      "genericArguments": null,
+      "properties": [
+        {
+          "name": "Buffer",
+          "jsonName": null,
+          "type": "System.String",
+          "typeSimple": "string",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "Offset",
+          "jsonName": null,
+          "type": "System.Int32",
+          "typeSimple": "number",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "Length",
+          "jsonName": null,
+          "type": "System.Int32",
+          "typeSimple": "number",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "Value",
+          "jsonName": null,
+          "type": "System.String",
+          "typeSimple": "string",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "HasValue",
+          "jsonName": null,
+          "type": "System.Boolean",
+          "typeSimple": "boolean",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "Item",
+          "jsonName": null,
+          "type": "System.Char",
+          "typeSimple": "string",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        }
+      ]
+    },
+    "Microsoft.Net.Http.Headers.EntityTagHeaderValue": {
+      "baseType": null,
+      "isEnum": false,
+      "enumNames": null,
+      "enumValues": null,
+      "genericArguments": null,
+      "properties": [
+        {
+          "name": "Tag",
+          "jsonName": null,
+          "type": "Microsoft.Extensions.Primitives.StringSegment",
+          "typeSimple": "Microsoft.Extensions.Primitives.StringSegment",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        },
+        {
+          "name": "IsWeak",
+          "jsonName": null,
+          "type": "System.Boolean",
+          "typeSimple": "boolean",
+          "isRequired": false,
+          "minLength": null,
+          "maxLength": null,
+          "minimum": null,
+          "maximum": null,
+          "regex": null
+        }
+      ]
     },
     "Volo.Abp.Account.ChangePasswordInput": {
       "baseType": null,
@@ -30158,41 +30276,6 @@
         }
       ]
     },
-    "Volo.Abp.Domain.Entities.Auditing.AuditedEntity<T0>": {
-      "baseType": "Volo.Abp.Domain.Entities.Auditing.CreationAuditedEntity<TKey>",
-      "isEnum": false,
-      "enumNames": null,
-      "enumValues": null,
-      "genericArguments": [
-        "TKey"
-      ],
-      "properties": [
-        {
-          "name": "LastModificationTime",
-          "jsonName": null,
-          "type": "System.DateTime?",
-          "typeSimple": "string?",
-          "isRequired": false,
-          "minLength": null,
-          "maxLength": null,
-          "minimum": null,
-          "maximum": null,
-          "regex": null
-        },
-        {
-          "name": "LastModifierId",
-          "jsonName": null,
-          "type": "System.Guid?",
-          "typeSimple": "string?",
-          "isRequired": false,
-          "minLength": null,
-          "maxLength": null,
-          "minimum": null,
-          "maximum": null,
-          "regex": null
-        }
-      ]
-    },
     "Volo.Abp.Domain.Entities.Auditing.CreationAuditedAggregateRoot<T0>": {
       "baseType": "Volo.Abp.Domain.Entities.AggregateRoot<TKey>",
       "isEnum": false,
@@ -30234,41 +30317,6 @@
       "enumNames": null,
       "enumValues": null,
       "genericArguments": null,
-      "properties": [
-        {
-          "name": "CreationTime",
-          "jsonName": null,
-          "type": "System.DateTime",
-          "typeSimple": "string",
-          "isRequired": false,
-          "minLength": null,
-          "maxLength": null,
-          "minimum": null,
-          "maximum": null,
-          "regex": null
-        },
-        {
-          "name": "CreatorId",
-          "jsonName": null,
-          "type": "System.Guid?",
-          "typeSimple": "string?",
-          "isRequired": false,
-          "minLength": null,
-          "maxLength": null,
-          "minimum": null,
-          "maximum": null,
-          "regex": null
-        }
-      ]
-    },
-    "Volo.Abp.Domain.Entities.Auditing.CreationAuditedEntity<T0>": {
-      "baseType": "Volo.Abp.Domain.Entities.Entity<TKey>",
-      "isEnum": false,
-      "enumNames": null,
-      "enumValues": null,
-      "genericArguments": [
-        "TKey"
-      ],
       "properties": [
         {
           "name": "CreationTime",

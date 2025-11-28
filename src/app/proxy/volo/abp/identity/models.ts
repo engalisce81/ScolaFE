@@ -2,7 +2,7 @@ import type { Entity } from '../domain/entities/models';
 import type { CreationAuditedEntity, FullAuditedAggregateRoot } from '../domain/entities/auditing/models';
 import type { ExtensibleFullAuditedEntityDto } from '@abp/ng.core';
 
-export interface IdentityClaim extends Entity{
+export interface IdentityClaim extends Entity {
   tenantId?: string;
   claimType?: string;
   claimValue?: string;

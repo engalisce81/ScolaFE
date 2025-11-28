@@ -15,6 +15,8 @@ export interface PasswordDTO {
 }
 
 export interface ProfialChangeAllDTO {
+  name?: string;
+  educationRegionId?: string;
   schoolId?: string;
   educationalRegionId?: string;
   educationStageId?: string;
@@ -22,11 +24,6 @@ export interface ProfialChangeAllDTO {
   educationSubjectId?: string;
   studyRoomId?: string;
   educationStageIds: string[];
-}
-
-export interface ProfialDTO {
-  id?: string;
-  name?: string;
 }
 
 export interface ProfileVisibiltyDTO {

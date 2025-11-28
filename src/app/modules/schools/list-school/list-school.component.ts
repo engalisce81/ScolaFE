@@ -4,6 +4,8 @@ import { SchoolDTO, SchoolService } from '@proxy/schools';
 import { CommonModule } from '@angular/common';
 import { Router, RouterLink, RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
+import { FileContentResult } from '@proxy/microsoft/asp-net-core/mvc/models';
+import { FileUploadService } from '@proxy/file-uploads';
 
 @Component({
   selector: 'app-list-school',
@@ -26,7 +28,7 @@ export class ListSchoolComponent implements OnInit {
   showDeleteConfirm = false;
   schoolToDelete!: SchoolDTO;
 
-  constructor(private schoolService: SchoolService, private router: Router) {}
+  constructor(private schoolService: SchoolService, private fileUploadService:FileUploadService ,private router: Router) {}
 
   ngOnInit(): void {
     this.loadSchools();
@@ -113,6 +115,30 @@ export class ListSchoolComponent implements OnInit {
   get totalPages(): number {
     return Math.ceil(this.totalCount / this.pageSize);
   }
+
+ downloadExcelFile(): void {
+  this.fileUploadService.downloadExcel().subscribe({
+    next: (blob: Blob) => {
+      if (!blob) {
+        console.error('No file received');
+        return;
+      }
+
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+
+      a.href = url;
+      a.download = 'Scola_schools.xlsx'; // اسم ثابت لأن observe غير مدعوم في ABP Angular
+      a.click();
+
+      window.URL.revokeObjectURL(url);
+    },
+    error: (err) => {
+      console.error('Error downloading Excel file', err);
+    }
+  });
+}
+
 
 }
 
